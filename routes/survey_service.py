@@ -34,14 +34,24 @@ async def submit_survey_form(
     payload = await multipart_to_survey_payload(request)
     return SurveyService(db).submit_survey_form(payload)
 
-# Get Completed Survey Data Summary for a given Surveyor ID
+# Get All Survey Data In Summary By Surveyor ID
+@router.post("/all-survey-data-summary")
+def get_all_survey_data_summary(
+    request: dict = Body(...),
+    db: Session = Depends(get_db),
+):
+    surveyor_id = request.get("surveyor_id")
+    return SurveyService(db).get_all_survey_data_summary(surveyor_id)
+
+
+# Get Completed/Approved Survey Data Summary for a given Surveyor ID
 @router.post("/completed-survey-data-summary")
 def get_completed_survey_data(
     request: dict = Body(...),
     db: Session = Depends(get_db),
 ):
     surveyor_id = request.get("surveyor_id")
-    return SurveyService(db).get_completed_survey_data(surveyor_id)
+    return SurveyService(db).get_approved_survey_data(surveyor_id)
 
 # Get Pending or Rejected Survey Data Summary for a given Surveyor ID
 @router.post("/pending-rejected-survey-data-summary")
@@ -61,14 +71,14 @@ def get_survey_data_by_surveyor_id(
     survey_id = request.get("survey_id")
     return SurveyService(db).get_survey_data_by_survey_id(survey_id)
 
-# Get Complete survey data for a given Surveyor ID
+# Get Complete/approved survey data for a given Surveyor ID
 @router.post("/completed-survey-data")
 def get_completed_survey_data_by_surveyor_id(
     request: dict = Body(...),
     db: Session = Depends(get_db),
 ):
     surveyor_id = request.get("surveyor_id")
-    return SurveyService(db).get_completed_survey_data_by_surveyor_id(surveyor_id)
+    return SurveyService(db).get_approved_survey_data_by_surveyor_id(surveyor_id)
 
 # Get Pending or Rejected survey data for a given Surveyor ID
 @router.post("/pending-rejected-survey-data-detailed")

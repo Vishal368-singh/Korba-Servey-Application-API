@@ -264,3 +264,10 @@ def sync_user(
     db: Session = Depends(get_db)
 ):
     return UserService(db).sync_sqlite_user(request)
+
+
+@router.post("/surveyor-list")
+def get_surveyor_list(
+    db: Session = Depends(get_db)
+):
+    return UserService(db).get_surveyor_list()

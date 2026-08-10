@@ -13,6 +13,8 @@ class OwnerDetailsBase(BaseModel):
     father_husband_name: str
 
     mobile_number: str
+    
+    pincode: str | None = None
 
     alternate_mobile: str | None = None
 
@@ -31,6 +33,7 @@ class OwnerDetailsUpdate(BaseModel):
 
     owner_name: str | None = None
     father_husband_name: str | None = None
+    pincode: str | None = None
     mobile_number: str | None = None
     alternate_mobile: str | None = None
     aadhaar_no: str | None = None

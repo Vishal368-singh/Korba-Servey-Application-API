@@ -400,8 +400,8 @@ class SurveyService:
 
         return self.save_complete_survey(payload, files_are_uploads=True)
 
-    # Get Completed Survey Data In Summary By Surveyor ID
-    def get_completed_survey_data(self, surveyor_id: str):
+    # Get Approved Survey Data In Summary By Surveyor ID
+    def get_approved_survey_data(self, surveyor_id: str):
         try:   
             query = (
                 self.db.query(
@@ -681,9 +681,61 @@ class SurveyService:
         except Exception as e:
             self.db.rollback()
             raise e
+   
+   # Get All Survey Data In summary 
+    def get_all_survey_data_summary(self, surveyor_id: str):
+        try:
+   
+            query = (
+                        self.db.query(
+                            SurveyInformation.parcel_no,
+                            SurveyInformation.property_uid,
+                            SurveyInformation.survey_id,
+                            SurveyInformation.surveyor_name,
+                            SurveyInformation.surveyor_id,
+                            SurveyInformation.zone,
+                            SurveyInformation.survey_date,
+                        )
+                        .join(
+                            SurveyTrackStatus,
+                            SurveyInformation.survey_id == SurveyTrackStatus.survey_id
+                        )
+                    )
+                 
+            if surveyor_id is not None:
+                query = query.filter(
+                    SurveyInformation.surveyor_id == surveyor_id
+                )
+
+            survey_rows = query.all()
+
+            surveys = {
+                        row.survey_id: {
+                            "parcel_no": row.parcel_no,
+                            "property_uid": row.property_uid,
+                            "survey_id": row.survey_id,
+                            "surveyor_name": row.surveyor_name,
+                            "surveyor_id": row.surveyor_id,
+                            "zone": row.zone,
+                            "survey_date": row.survey_date,
+                        }
+                        for row in survey_rows
+                        }
+            return {
+                "success": True,
+                "surveyor_id": surveyor_id,
+                "total_surveys": len(surveys),
+                "surveys": surveys,
+            }
+
+        except Exception as e:
+            self.db.rollback()
+            raise e
+       
+    
         
-    # Get Completed Survey Data In detailed By Surveyor ID
-    def get_completed_survey_data_by_surveyor_id(self, surveyor_id: str):
+    # Get Approved Survey Data In detailed By Surveyor ID
+    def get_approved_survey_data_by_surveyor_id(self, surveyor_id: str):
         try:
             query = (
                     self.db.query(SurveyInformation)

@@ -3733,3 +3733,1663 @@ HINT:  Perhaps you meant to reference the column "user_auth.zone".
 2026-08-07 17:10:17,101 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=109.90
 2026-08-07 17:10:20,293 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=461.38
 2026-08-07 17:10:28,127 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=110.95
+2026-08-10 09:56:18,668 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/login | status=200 | duration_ms=0.38
+2026-08-10 09:56:20,189 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/login | status=200 | duration_ms=1494.43
+2026-08-10 09:59:08,959 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.26
+2026-08-10 09:59:09,557 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=594.37
+2026-08-10 09:59:12,218 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=0.23
+2026-08-10 09:59:12,388 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=166.81
+2026-08-10 09:59:13,540 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=128.94
+2026-08-10 09:59:15,797 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=171.92
+2026-08-10 09:59:22,403 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=0.35
+2026-08-10 09:59:22,975 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=567.22
+2026-08-10 09:59:28,677 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=127.22
+2026-08-10 09:59:49,130 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=543.51
+2026-08-10 10:00:06,841 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=128.48
+2026-08-10 10:00:13,709 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=163.95
+2026-08-10 10:00:14,372 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.51
+2026-08-10 10:00:14,875 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=163.19
+2026-08-10 10:00:15,633 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=128.06
+2026-08-10 10:01:57,460 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=129.20
+2026-08-10 10:01:59,588 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=163.59
+2026-08-10 10:02:01,717 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.57
+2026-08-10 10:02:04,036 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=163.29
+2026-08-10 10:02:04,840 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=127.91
+2026-08-10 10:02:09,134 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=163.90
+2026-08-10 10:02:09,962 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.04
+2026-08-10 10:02:11,371 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=162.19
+2026-08-10 10:02:25,986 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.82
+2026-08-10 10:03:12,864 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=127.22
+2026-08-10 10:05:57,245 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=127.88
+2026-08-10 10:06:05,491 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=162.42
+2026-08-10 10:06:23,067 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.58
+2026-08-10 10:06:24,059 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=163.32
+2026-08-10 10:06:39,099 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=127.49
+2026-08-10 10:07:01,942 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=171.60
+2026-08-10 10:07:08,644 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.50
+2026-08-10 10:07:09,740 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=163.82
+2026-08-10 10:08:24,675 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=125.52
+2026-08-10 10:08:26,979 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=163.85
+2026-08-10 10:08:30,384 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.47
+2026-08-10 10:08:32,578 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=162.10
+2026-08-10 10:08:39,541 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.38
+2026-08-10 10:08:53,959 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=172.96
+2026-08-10 10:08:56,242 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.61
+2026-08-10 10:09:04,079 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.16
+2026-08-10 10:09:05,028 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=163.44
+2026-08-10 10:11:09,916 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.23
+2026-08-10 10:11:10,053 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=125.72
+2026-08-10 10:14:02,620 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/docs | status=200 | duration_ms=0.31
+2026-08-10 10:14:03,438 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/openapi.json | status=200 | duration_ms=551.61
+2026-08-10 10:36:56,272 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/login | status=200 | duration_ms=0.23
+2026-08-10 10:36:56,549 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/login | status=200 | duration_ms=268.23
+2026-08-10 10:37:00,813 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.18
+2026-08-10 10:37:00,943 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=125.51
+2026-08-10 10:37:04,050 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.30
+2026-08-10 10:37:36,776 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/docs | status=200 | duration_ms=0.48
+2026-08-10 10:37:36,994 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/openapi.json | status=200 | duration_ms=1.00
+2026-08-10 10:40:09,012 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=126.78
+2026-08-10 10:56:25,846 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.62
+2026-08-10 10:56:26,351 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=492.94
+2026-08-10 10:58:54,636 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=97.86
+2026-08-10 11:02:07,449 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=102.14
+2026-08-10 11:02:52,864 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=102.00
+2026-08-10 11:04:38,974 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.20
+2026-08-10 11:04:39,081 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=101.63
+2026-08-10 11:04:48,924 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=0.23
+2026-08-10 11:04:49,398 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=470.78
+2026-08-10 11:05:03,518 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=101.84
+2026-08-10 11:17:46,366 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/docs | status=200 | duration_ms=0.49
+2026-08-10 11:17:46,672 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/openapi.json | status=200 | duration_ms=21.90
+2026-08-10 11:17:57,976 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=542.26
+2026-08-10 11:44:57,402 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.31
+2026-08-10 11:44:58,051 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=640.03
+2026-08-10 11:45:07,814 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=0.20
+2026-08-10 11:45:07,987 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=165.18
+2026-08-10 11:45:08,763 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=128.99
+2026-08-10 11:47:01,095 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=127.66
+2026-08-10 11:47:03,044 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=174.06
+2026-08-10 11:47:04,644 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=129.76
+2026-08-10 11:47:06,326 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=131.84
+2026-08-10 12:06:09,681 | ERROR | korba_api | Unhandled error on POST /korba-services/survey/generate-survey-excel
+  + Exception Group Traceback (most recent call last):
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 811, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    |     await self.gen.athrow(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    |     raise e
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    |     yield await run_in_threadpool(cm.__enter__)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    |     result = context.run(func, *args)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\routes\survey_service.py", line 158, in generate_survey_excel
+    |     generate_survey_land_building_excel(
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\utils\export_excel.py", line 207, in generate_survey_land_building_excel
+    |     _survey_rows(db, updated_at_from=updated_at_from, updated_at_to=updated_at_to),
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\utils\export_excel.py", line 363, in _survey_rows
+    |     start_dt, end_dt = _normalize_updated_at_range(updated_at_from, updated_at_to)
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\utils\export_excel.py", line 630, in _normalize_updated_at_range
+    |     start_dt = _coerce_date_boundary(updated_at_from, is_end=False)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\utils\export_excel.py", line 654, in _coerce_date_boundary
+    |     parsed_date = date.fromisoformat(parsed_value[:10])
+    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    | ValueError: Invalid isoformat string: 'string'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    raise e
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\routes\survey_service.py", line 158, in generate_survey_excel
+    generate_survey_land_building_excel(
+  File "F:\Vishal_Assignments\Korba\API\Korba\utils\export_excel.py", line 207, in generate_survey_land_building_excel
+    _survey_rows(db, updated_at_from=updated_at_from, updated_at_to=updated_at_to),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\utils\export_excel.py", line 363, in _survey_rows
+    start_dt, end_dt = _normalize_updated_at_range(updated_at_from, updated_at_to)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\utils\export_excel.py", line 630, in _normalize_updated_at_range
+    start_dt = _coerce_date_boundary(updated_at_from, is_end=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\utils\export_excel.py", line 654, in _coerce_date_boundary
+    parsed_date = date.fromisoformat(parsed_value[:10])
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Invalid isoformat string: 'string'
+2026-08-10 12:06:35,032 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/generate-survey-excel | status=200 | duration_ms=2353.30
+2026-08-10 12:12:14,785 | ERROR | korba_api | Unhandled error on POST /korba-services/survey/generate-survey-excel
+  + Exception Group Traceback (most recent call last):
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 811, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    |     await self.gen.athrow(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    |     raise e
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    |     yield await run_in_threadpool(cm.__enter__)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    |     result = context.run(func, *args)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\routes\survey_service.py", line 156, in generate_survey_excel
+    |     output_file.unlink()
+    |   File "C:\Program Files\Python311\Lib\pathlib.py", line 1147, in unlink
+    |     os.unlink(self)
+    | PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'documents\\reports\\survey_data.xlsx'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    raise e
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\routes\survey_service.py", line 156, in generate_survey_excel
+    output_file.unlink()
+  File "C:\Program Files\Python311\Lib\pathlib.py", line 1147, in unlink
+    os.unlink(self)
+PermissionError: [WinError 32] The process cannot access the file because it is being used by another process: 'documents\\reports\\survey_data.xlsx'
+2026-08-10 12:12:44,449 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/generate-survey-excel | status=200 | duration_ms=3481.33
+2026-08-10 12:31:58,599 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/generate-survey-excel | status=200 | duration_ms=2485.62
+2026-08-10 12:33:50,255 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.56
+2026-08-10 12:33:50,382 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=115.52
+2026-08-10 12:33:53,003 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=106.02
+2026-08-10 12:33:59,391 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=107.72
+2026-08-10 12:43:35,420 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/generate-survey-excel | status=200 | duration_ms=2423.93
+2026-08-10 13:06:56,328 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/docs | status=200 | duration_ms=0.40
+2026-08-10 13:06:57,368 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/openapi.json | status=200 | duration_ms=543.21
+2026-08-10 13:07:16,439 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=97.83
+2026-08-10 13:08:57,906 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.20
+2026-08-10 13:08:58,013 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=97.08
+2026-08-10 13:09:02,932 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=0.18
+2026-08-10 13:09:03,065 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=124.22
+2026-08-10 13:09:05,882 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=95.58
+2026-08-10 13:09:07,446 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=122.81
+2026-08-10 13:11:21,344 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/generate-survey-excel | status=200 | duration_ms=2266.67
+2026-08-10 13:11:49,386 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.89
+2026-08-10 13:12:48,796 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/generate-survey-excel | status=200 | duration_ms=2323.82
+2026-08-10 13:21:59,971 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.31
+2026-08-10 13:21:59,981 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 13:21:59,981 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.73
+2026-08-10 13:22:05,741 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 13:22:05,742 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.79
+2026-08-10 13:22:06,742 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 13:22:06,742 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.70
+2026-08-10 13:22:51,234 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/generate-survey-excel | status=200 | duration_ms=8793.90
+2026-08-10 13:23:19,801 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=130.60
+2026-08-10 14:09:07,894 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.30
+2026-08-10 14:09:08,029 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=127.12
+2026-08-10 14:14:37,730 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:14:37,731 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=1.02
+2026-08-10 14:14:39,701 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:14:39,701 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.69
+2026-08-10 14:14:58,720 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:14:58,721 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.72
+2026-08-10 14:14:59,702 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:14:59,703 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.67
+2026-08-10 14:15:02,701 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:15:02,703 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=2.25
+2026-08-10 14:15:06,014 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:15:06,015 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.96
+2026-08-10 14:15:14,537 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/docs | status=200 | duration_ms=0.31
+2026-08-10 14:15:14,881 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/openapi.json | status=200 | duration_ms=75.28
+2026-08-10 14:15:24,254 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=572.28
+2026-08-10 14:15:37,701 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:15:37,702 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.69
+2026-08-10 14:15:38,700 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:15:38,700 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.59
+2026-08-10 14:17:17,710 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:17:17,711 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=1.18
+2026-08-10 14:17:18,049 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=540.60
+2026-08-10 14:17:26,715 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:17:26,716 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.68
+2026-08-10 14:18:06,783 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=493.87
+2026-08-10 14:18:17,716 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:18:17,716 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.69
+2026-08-10 14:18:18,710 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:18:18,711 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.71
+2026-08-10 14:18:19,712 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:18:19,713 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.69
+2026-08-10 14:18:32,500 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:18:32,500 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=1.23
+2026-08-10 14:18:47,605 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.20
+2026-08-10 14:18:47,711 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=99.20
+2026-08-10 14:18:50,743 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:18:50,744 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.65
+2026-08-10 14:18:53,373 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=97.20
+2026-08-10 14:18:56,160 | ERROR | korba_api | HTTP error on GET /korba-services/auth/surveyor-list | status=405 | detail=Method Not Allowed | body=<>
+2026-08-10 14:18:56,160 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=GET | path=/korba-services/auth/surveyor-list | status=405 | duration_ms=0.69
+2026-08-10 14:20:15,714 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.27
+2026-08-10 14:20:15,818 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.60
+2026-08-10 14:20:16,805 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=94.73
+2026-08-10 14:20:29,388 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.55
+2026-08-10 14:25:13,587 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/generate-survey-excel | status=200 | duration_ms=2225.15
+2026-08-10 14:29:20,853 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/docs | status=200 | duration_ms=0.65
+2026-08-10 14:29:21,143 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/openapi.json | status=200 | duration_ms=22.60
+2026-08-10 14:29:53,226 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=509.80
+2026-08-10 14:29:55,803 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=102.59
+2026-08-10 14:32:06,714 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.28
+2026-08-10 14:32:07,206 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=485.31
+2026-08-10 14:32:11,792 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.06
+2026-08-10 14:32:13,785 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.27
+2026-08-10 14:32:16,797 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.94
+2026-08-10 14:32:17,788 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=97.13
+2026-08-10 14:33:17,805 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.90
+2026-08-10 14:33:26,802 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=97.43
+2026-08-10 14:33:59,800 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.66
+2026-08-10 14:34:04,791 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.18
+2026-08-10 14:34:19,799 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.41
+2026-08-10 14:34:47,802 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.72
+2026-08-10 14:34:54,801 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.69
+2026-08-10 14:34:57,792 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.21
+2026-08-10 14:34:59,796 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.03
+2026-08-10 14:35:03,792 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.44
+2026-08-10 14:35:06,796 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.06
+2026-08-10 14:35:08,796 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.69
+2026-08-10 14:35:14,796 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.97
+2026-08-10 14:35:16,792 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.32
+2026-08-10 14:35:20,790 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.88
+2026-08-10 14:35:23,798 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=97.31
+2026-08-10 14:35:29,799 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.51
+2026-08-10 14:35:35,796 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.56
+2026-08-10 14:39:22,229 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.10
+2026-08-10 14:41:54,790 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.60
+2026-08-10 14:41:55,785 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.71
+2026-08-10 14:42:45,206 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.22
+2026-08-10 14:42:45,309 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.99
+2026-08-10 14:42:46,976 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.36
+2026-08-10 14:47:38,805 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=100.65
+2026-08-10 14:47:53,503 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.18
+2026-08-10 14:47:53,605 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=99.76
+2026-08-10 14:48:16,017 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=97.70
+2026-08-10 14:48:50,205 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=97.74
+2026-08-10 14:48:52,105 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=96.22
+2026-08-10 14:48:55,923 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=95.81
+2026-08-10 14:49:37,797 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=98.52
+2026-08-10 14:49:58,789 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.14
+2026-08-10 14:50:01,888 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.21
+2026-08-10 14:50:01,994 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=103.24
+2026-08-10 14:51:11,225 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.21
+2026-08-10 14:51:11,345 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=101.76
+2026-08-10 14:51:27,997 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.20
+2026-08-10 14:51:28,125 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=96.44
+2026-08-10 14:51:38,789 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.99
+2026-08-10 14:51:40,793 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=97.11
+2026-08-10 14:51:49,791 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=95.83
+2026-08-10 14:51:53,698 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=96.37
+2026-08-10 14:52:32,312 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.23
+2026-08-10 14:52:32,454 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.05
+2026-08-10 14:56:56,119 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.28
+2026-08-10 14:56:56,653 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=524.58
+2026-08-10 14:59:37,994 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=541.28
+2026-08-10 15:01:59,983 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/docs | status=200 | duration_ms=0.66
+2026-08-10 15:02:00,437 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/openapi.json | status=200 | duration_ms=77.09
+2026-08-10 15:02:35,292 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/docs | status=200 | duration_ms=0.34
+2026-08-10 15:02:35,569 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=GET | path=/korba-services/openapi.json | status=200 | duration_ms=1.21
+2026-08-10 15:03:32,827 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/all-survey-data-summary | status=200 | duration_ms=81223.50
+2026-08-10 15:04:00,196 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/all-survey-data-summary | status=200 | duration_ms=79405.95
+2026-08-10 15:06:05,928 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/all-survey-data-summary | status=200 | duration_ms=66795.58
+2026-08-10 15:06:09,226 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=523.89
+2026-08-10 15:06:09,240 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=538.19
+2026-08-10 15:06:59,697 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.26
+2026-08-10 15:07:00,345 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=640.13
+2026-08-10 15:07:00,813 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=127.49
+2026-08-10 15:07:08,272 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=571.97
+2026-08-10 15:07:10,792 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.83
+2026-08-10 15:07:26,496 | ERROR | korba_api | Unhandled error on POST /korba-services/survey/all-survey-data-summary
+Traceback (most recent call last):
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\sqlalchemy\engine\result.py", line 211, in _key_not_found
+    self._key_fallback(key, None)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\sqlalchemy\engine\result.py", line 150, in _key_fallback
+    raise KeyError(key) from err
+KeyError: 'survey_id'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    raise e
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\routes\survey_service.py", line 44, in get_all_survey_data_summary
+    return SurveyService(db).get_all_survey_data_summary(surveyor_id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\services\survey_service.py", line 727, in get_all_survey_data_summary
+    raise e
+  File "F:\Vishal_Assignments\Korba\API\Korba\services\survey_service.py", line 706, in get_all_survey_data_summary
+    surveys = {
+              ^
+  File "F:\Vishal_Assignments\Korba\API\Korba\services\survey_service.py", line 707, in <dictcomp>
+    row.survey_id: {
+    ^^^^^^^^^^^^^
+  File "lib/sqlalchemy/cyextension/resultproxy.pyx", line 66, in sqlalchemy.cyextension.resultproxy.BaseRow.__getattr__
+  File "lib/sqlalchemy/cyextension/resultproxy.pyx", line 63, in sqlalchemy.cyextension.resultproxy.BaseRow._get_by_key_impl
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\sqlalchemy\engine\result.py", line 213, in _key_not_found
+    raise AttributeError(ke.args[0]) from ke
+AttributeError: survey_id
+2026-08-10 15:07:26,790 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=100.71
+2026-08-10 15:07:28,776 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=98.05
+2026-08-10 15:09:53,561 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/all-survey-data-summary | status=200 | duration_ms=574.62
+2026-08-10 15:12:22,804 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=109.35
+2026-08-10 15:12:26,794 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.40
+2026-08-10 15:12:36,790 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.84
+2026-08-10 15:15:13,803 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.29
+2026-08-10 15:15:14,787 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=107.16
+2026-08-10 15:15:19,789 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.81
+2026-08-10 15:15:26,791 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.88
+2026-08-10 15:16:54,423 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.17
+2026-08-10 15:17:33,678 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.45
+2026-08-10 15:17:33,799 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=110.48
+2026-08-10 15:18:31,789 | ERROR | korba_api | Unhandled error on POST /korba-services/auth/register
+  + Exception Group Traceback (most recent call last):
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 811, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    |     await self.gen.athrow(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    |     raise e
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    |     yield await run_in_threadpool(cm.__enter__)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    |     result = context.run(func, *args)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    |     return UserService(db).create_user(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    |     target=request.num_of_parcels,
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    |     raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+    | AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    raise e
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    return UserService(db).create_user(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    target=request.num_of_parcels,
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+2026-08-10 15:20:10,487 | ERROR | korba_api | Unhandled error on POST /auth/register
+  + Exception Group Traceback (most recent call last):
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 811, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    |     await self.gen.athrow(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    |     raise e
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    |     yield await run_in_threadpool(cm.__enter__)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    |     result = context.run(func, *args)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    |     return UserService(db).create_user(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    |     target=request.num_of_parcels,
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    |     raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+    | AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    raise e
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    return UserService(db).create_user(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    target=request.num_of_parcels,
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+2026-08-10 15:21:21,487 | ERROR | korba_api | Unhandled error on POST /korba-services/auth/register
+  + Exception Group Traceback (most recent call last):
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 811, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    |     await self.gen.athrow(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    |     raise e
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    |     yield await run_in_threadpool(cm.__enter__)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    |     result = context.run(func, *args)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    |     return UserService(db).create_user(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    |     target=request.num_of_parcels,
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    |     raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+    | AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    raise e
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    return UserService(db).create_user(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    target=request.num_of_parcels,
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+2026-08-10 15:21:22,498 | ERROR | korba_api | Unhandled error on POST /korba-services/auth/register
+  + Exception Group Traceback (most recent call last):
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 811, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    |     await self.simple_response(scope, receive, send, request_headers=headers)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    |     await self.gen.athrow(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    |     raise e
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    |     yield await run_in_threadpool(cm.__enter__)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    |     result = context.run(func, *args)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    |     return UserService(db).create_user(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    |     target=request.num_of_parcels,
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    |     raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+    | AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    raise e
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    return UserService(db).create_user(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    target=request.num_of_parcels,
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+2026-08-10 15:25:50,303 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=POST | path=/korba-services/auth/register' | status=404 | duration_ms=574.53
+2026-08-10 15:30:02,469 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.18
+2026-08-10 15:30:02,617 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=134.17
+2026-08-10 15:30:02,788 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=134.22
+2026-08-10 15:31:41,809 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=137.62
+2026-08-10 15:31:44,803 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=135.28
+2026-08-10 15:31:50,804 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=134.41
+2026-08-10 15:31:57,796 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=133.63
+2026-08-10 15:32:01,798 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=134.12
+2026-08-10 15:32:23,805 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=136.88
+2026-08-10 15:32:26,799 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=137.01
+2026-08-10 15:32:28,799 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=134.93
+2026-08-10 15:32:32,802 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=137.11
+2026-08-10 15:32:41,796 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=133.57
+2026-08-10 15:33:09,802 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=133.74
+2026-08-10 15:40:10,092 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=POST | path=/korba-services/auth/register' | status=404 | duration_ms=5.06
+2026-08-10 15:40:11,371 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=POST | path=/korba-services/auth/register' | status=404 | duration_ms=4.59
+2026-08-10 15:40:12,838 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=POST | path=/korba-services/auth/register' | status=404 | duration_ms=4.58
+2026-08-10 15:42:00,986 | ERROR | korba_api | HTTP error on POST /korba-services/auth/register' | status=404 | detail=Not Found | body=<Unable to read body>
+2026-08-10 15:42:00,987 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=POST | path=/korba-services/auth/register' | status=404 | duration_ms=2.17
+2026-08-10 15:42:05,151 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=POST | path=/korba-services/auth/register' | status=404 | duration_ms=4.73
+2026-08-10 15:43:58,311 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=POST | path=/korba-services/auth/register' | status=404 | duration_ms=15.59
+2026-08-10 15:53:25,755 | WARNING | korba_api | API_RESPONSE | outcome=FAILURE | method=POST | path=/korba-services/auth/register | status=422 | duration_ms=47.71
+2026-08-10 15:54:09,640 | ERROR | korba_api | Unhandled error on POST /korba-services/auth/register
+  + Exception Group Traceback (most recent call last):
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 79, in collapse_excgroups
+  |     yield
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 183, in __call__
+  |     async with anyio.create_task_group() as task_group:
+  |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 811, in __aexit__
+  |     raise BaseExceptionGroup(
+  | ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
+  +-+---------------- 1 ----------------
+    | Traceback (most recent call last):
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    |     await self.app(scope, receive, _send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    |     with recv_stream, send_stream, collapse_excgroups():
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    |     self.gen.throw(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    |     response = await self.dispatch_func(request, call_next)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    |     response = await call_next(request)
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    |     raise app_exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    |     await self.app(scope, receive_or_disconnect, send_no_error)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    |     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    |     await self.middleware_stack(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    |     await route.handle(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    |     await self.app(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    |     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    |     raise exc
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    |     await app(scope, receive, sender)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    |     response = await f(request)
+    |                ^^^^^^^^^^^^^^^^
+    |   File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    |     await self.gen.athrow(typ, value, traceback)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    |     raise e
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    |     yield await run_in_threadpool(cm.__enter__)
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    |     raw_response = await run_endpoint_function(
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    |     return await run_in_threadpool(dependant.call, **values)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    |     return await anyio.to_thread.run_sync(func)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    |     return await get_async_backend().run_sync_in_worker_thread(
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    |     return await future
+    |            ^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    |     result = context.run(func, *args)
+    |              ^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    |     return UserService(db).create_user(request)
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    |     target=request.num_of_parcels,
+    |            ^^^^^^^^^^^^^^^^^^^^^^
+    |   File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    |     raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+    | AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+    +------------------------------------
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 182, in __call__
+    with recv_stream, send_stream, collapse_excgroups():
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 155, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 184, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\app.py", line 33, in log_response_middleware
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 159, in call_next
+    raise app_exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 78, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\routing.py", line 75, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 35, in contextmanager_in_threadpool
+    raise e
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\concurrency.py", line 27, in contextmanager_in_threadpool
+    yield await run_in_threadpool(cm.__enter__)
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 302, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\fastapi\routing.py", line 215, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\starlette\concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 2596, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\anyio\_backends\_asyncio.py", line 1029, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\routes\auth_routes.py", line 258, in register
+    return UserService(db).create_user(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\services\user_service.py", line 38, in create_user
+    target=request.num_of_parcels,
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Vishal_Assignments\Korba\API\Korba\py-env\Lib\site-packages\pydantic\main.py", line 991, in __getattr__
+    raise AttributeError(f'{type(self).__name__!r} object has no attribute {item!r}')
+AttributeError: 'UserCreate' object has no attribute 'num_of_parcels'
+2026-08-10 15:55:52,302 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/register | status=200 | duration_ms=703.35
+2026-08-10 16:01:29,304 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/register | status=200 | duration_ms=647.03
+2026-08-10 16:02:09,651 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.22
+2026-08-10 16:02:09,757 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=99.24
+2026-08-10 16:02:21,752 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=98.38
+2026-08-10 16:04:43,444 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/register | status=200 | duration_ms=721.94
+2026-08-10 16:17:33,487 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.67
+2026-08-10 16:17:33,601 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.16
+2026-08-10 16:18:13,749 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.14
+2026-08-10 16:18:17,748 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.91
+2026-08-10 16:18:20,749 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=108.23
+2026-08-10 16:18:24,748 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.16
+2026-08-10 16:18:28,746 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.55
+2026-08-10 16:18:55,761 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.72
+2026-08-10 16:19:10,747 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.25
+2026-08-10 16:19:12,744 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.38
+2026-08-10 16:19:16,745 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.20
+2026-08-10 16:19:20,756 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.07
+2026-08-10 16:19:24,745 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.97
+2026-08-10 16:19:27,753 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.26
+2026-08-10 16:19:35,758 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=104.91
+2026-08-10 16:21:40,267 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.92
+2026-08-10 16:22:19,757 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=110.52
+2026-08-10 16:22:23,913 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.75
+2026-08-10 16:22:50,759 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=107.64
+2026-08-10 16:22:52,750 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.63
+2026-08-10 16:22:53,758 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=110.35
+2026-08-10 16:22:59,230 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.03
+2026-08-10 16:23:10,762 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=108.23
+2026-08-10 16:25:47,757 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.73
+2026-08-10 16:25:54,750 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.97
+2026-08-10 16:25:55,750 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=109.32
+2026-08-10 16:27:15,745 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.30
+2026-08-10 16:27:19,743 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.55
+2026-08-10 16:27:20,742 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.05
+2026-08-10 16:27:30,750 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.64
+2026-08-10 16:27:31,742 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.24
+2026-08-10 16:27:37,669 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.18
+2026-08-10 16:27:37,786 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.59
+2026-08-10 16:28:14,744 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=104.66
+2026-08-10 16:28:16,741 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.41
+2026-08-10 16:33:03,752 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.25
+2026-08-10 16:33:05,752 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=109.51
+2026-08-10 16:33:09,480 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.27
+2026-08-10 16:34:07,296 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.49
+2026-08-10 16:35:25,749 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.77
+2026-08-10 16:35:27,751 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=110.57
+2026-08-10 16:35:29,740 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.74
+2026-08-10 16:35:38,748 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.19
+2026-08-10 16:35:45,746 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.15
+2026-08-10 16:35:50,747 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=108.38
+2026-08-10 16:35:54,740 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=104.51
+2026-08-10 16:35:59,744 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.31
+2026-08-10 16:36:03,729 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.39
+2026-08-10 16:37:07,751 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=108.90
+2026-08-10 16:37:18,748 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.93
+2026-08-10 16:37:20,292 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=109.11
+2026-08-10 16:37:32,750 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.38
+2026-08-10 16:37:34,743 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.12
+2026-08-10 16:38:01,641 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=0.38
+2026-08-10 16:38:01,758 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=107.25
+2026-08-10 16:38:03,745 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.54
+2026-08-10 16:38:04,742 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=108.56
+2026-08-10 16:38:09,733 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.87
+2026-08-10 16:38:30,745 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=108.18
+2026-08-10 16:38:31,739 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=104.81
+2026-08-10 16:38:35,743 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.88
+2026-08-10 16:39:11,739 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.08
+2026-08-10 16:39:21,743 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=107.71
+2026-08-10 16:39:29,740 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=103.82
+2026-08-10 16:39:30,740 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.69
+2026-08-10 16:39:43,749 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.24
+2026-08-10 16:40:05,742 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.19
+2026-08-10 16:40:07,742 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=109.01
+2026-08-10 16:40:33,749 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=106.90
+2026-08-10 16:40:39,738 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/surveyor-list | status=200 | duration_ms=105.03
+2026-08-10 17:01:20,483 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/register | status=200 | duration_ms=291.17
+2026-08-10 17:01:30,167 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.25
+2026-08-10 17:01:30,292 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=121.82
+2026-08-10 17:01:32,641 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.22
+2026-08-10 17:01:32,788 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.96
+2026-08-10 17:01:38,037 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=0.23
+2026-08-10 17:01:38,203 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=161.34
+2026-08-10 17:01:39,190 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.28
+2026-08-10 17:01:40,770 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=148.38
+2026-08-10 17:02:06,531 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.94
+2026-08-10 17:02:10,323 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=113.23
+2026-08-10 17:04:08,443 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.49
+2026-08-10 17:04:10,418 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=116.31
+2026-08-10 17:04:14,411 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=113.57
+2026-08-10 17:04:50,062 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=149.98
+2026-08-10 17:05:05,004 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=113.96
+2026-08-10 17:05:28,145 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=0.21
+2026-08-10 17:05:28,711 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=516.07
+2026-08-10 17:05:37,318 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=118.20
+2026-08-10 17:05:43,454 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=150.86
+2026-08-10 17:05:44,011 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.62
+2026-08-10 17:05:44,905 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=147.86
+2026-08-10 17:05:47,365 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.32
+2026-08-10 17:05:52,278 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=485.77
+2026-08-10 17:06:45,771 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.21
+2026-08-10 17:07:53,229 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=486.38
+2026-08-10 17:08:54,952 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=116.16
+2026-08-10 17:09:17,263 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=728.38
+2026-08-10 17:09:38,459 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.52
+2026-08-10 17:11:57,988 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=0.27
+2026-08-10 17:11:58,176 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=184.40
+2026-08-10 17:11:59,269 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.21
+2026-08-10 17:11:59,385 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=113.09
+2026-08-10 17:12:00,123 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=173.92
+2026-08-10 17:12:01,503 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=358.33
+2026-08-10 17:12:05,644 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/survey-data-by-survey-id | status=200 | duration_ms=493.86
+2026-08-10 17:12:24,087 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=113.94
+2026-08-10 17:12:33,913 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.24
+2026-08-10 17:12:39,566 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=121.13
+2026-08-10 17:12:49,580 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=117.24
+2026-08-10 17:18:36,966 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/auth/login | status=200 | duration_ms=0.24
+2026-08-10 17:18:37,913 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/auth/login | status=200 | duration_ms=938.29
+2026-08-10 17:18:44,726 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.22
+2026-08-10 17:18:44,851 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.69
+2026-08-10 17:19:54,343 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=115.92
+2026-08-10 17:20:08,889 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=0.35
+2026-08-10 17:20:09,105 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=200.65
+2026-08-10 17:20:10,543 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=113.55
+2026-08-10 17:20:11,624 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=113.25
+2026-08-10 17:20:25,540 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/completed-survey-data-summary | status=200 | duration_ms=173.57
+2026-08-10 17:20:26,740 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=113.74
+2026-08-10 17:22:09,635 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.35
+2026-08-10 17:22:09,773 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=114.78
+2026-08-10 17:22:10,927 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=115.51
+2026-08-10 17:22:17,213 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=OPTIONS | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=0.18
+2026-08-10 17:22:17,354 | INFO | korba_api | API_RESPONSE | outcome=SUCCESS | method=POST | path=/korba-services/survey/pending-rejected-survey-data-summary | status=200 | duration_ms=115.02

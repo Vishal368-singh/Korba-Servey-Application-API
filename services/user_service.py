@@ -14,10 +14,14 @@ class UserService:
             username=request.username,
             password=request.password,
             surveyor_name=request.surveyor_name,
+            surveyor_name_hindi=request.surveyor_name_hindi,
             email=request.email,
             mobile=request.mobile,
             zone=request.zone,
+            zone_hindi=request.zone_hindi,
             ward=request.ward,
+            ward_hindi=request.ward_hindi,
+            role=request.role,
             surveyor_id=generate_unique_id(
                 db=self.db,
                 model=UserAuth,
@@ -32,7 +36,8 @@ class UserService:
                 size=8,
                 prefix="USR"
             ),
-            status="Active"
+            target=request.target,
+            status="Inactive"
         )
 
         self.db.add(user)
@@ -43,8 +48,21 @@ class UserService:
 
         self.db.commit()
         self.db.refresh(user)
+        
 
-        return user
+        return {
+            "username": user.username,
+            "ward": user.ward,
+            "zone": user.zone,
+            "surveyor_name": user.surveyor_name,
+            "surveyor_id": user.surveyor_id,
+            "mobile": user.mobile,
+            "email": user.email,
+            "surveyor_name_hindi": user.surveyor_name_hindi,
+            "zone_hindi": user.zone_hindi,
+            "ward_hindi": user.ward_hindi,
+            "target": user.target,
+        }
     
     def sync_sqlite_user(self, request: UserSync):
 
@@ -62,8 +80,17 @@ class UserService:
                 email=request.email,
                 mobile=request.mobile,
                 zone=request.zone,
+                zone_hindi=request.zone_hindi,
                 ward=request.ward,
-                surveyor_id=request.surveyor_id or request.username,
+                ward_hindi=request.ward_hindi,
+                role=request.role,
+                surveyor_id=generate_unique_id(
+                db=self.db,
+                model=UserAuth,
+                field_name="user_id",
+                size=8,
+                prefix="SUR"
+            ),
                 user_id=generate_unique_id(
                     db=self.db,
                     model=UserAuth,
@@ -71,7 +98,8 @@ class UserService:
                     size=8,
                     prefix="USR"
                 ),
-                status="Active"
+                target=request.target,
+                status="Inactive"
             )
 
             self.db.add(user)
@@ -127,3 +155,26 @@ class UserService:
             "is_logged_in": user.is_logged_in,
             "last_login": user.last_login,
         }
+
+
+    def get_surveyor_list(self):
+        surveyors = self.db.query(UserAuth).filter(UserAuth.role == "Surveyor").all()
+        
+        return [
+    {
+        "username": surveyor.username,
+        "status": surveyor.status,
+        "role": surveyor.role,
+        "surveyor_name": surveyor.surveyor_name,
+        "surveyor_id": surveyor.surveyor_id,
+        "surveyor_name_hindi": surveyor.surveyor_name_hindi,
+        "zone": surveyor.zone,
+        "zone_hindi": surveyor.zone_hindi,
+        "ward": surveyor.ward,
+        "ward_hindi": surveyor.ward_hindi,
+        "mobile": surveyor.mobile,
+        "email": surveyor.email,
+        "target": surveyor.target,
+    }
+    for surveyor in surveyors
+]

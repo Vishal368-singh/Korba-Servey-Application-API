@@ -46,6 +46,11 @@ class OwnerDetails(Base, TimestampMixin):
         String(150),
         nullable=True
     )
+    
+    pincode: Mapped[str | None] = mapped_column(
+        String(6),
+        nullable=True
+    )
 
     correspondence_address: Mapped[str] = mapped_column(
         String(500),

@@ -69,18 +69,35 @@ SECTION_EXCLUDE_COLUMNS: dict[str, set[str]] = {
 
 SURVEY_SECTION_MODELS = [
     # ("parcel_master", ParcelMaster),
+    # ===== SURVEY INFORMATION =====
     ("survey_information", SurveyInformation),
-    ("owner_details", OwnerDetails),
-    # ("occupier_details", OccupierDetails),
+    # ===== PROPERTY & BUILDING DETAILS =====
+    ("land_building_information", LandBuildingInformation),
     ("property_details", PropertyDetails),
-    # ("usage_details", UsageDetails),
+    # ===== OWNER INFORMATION =====
+    ("owner_details", OwnerDetails),
+    # ===== TAX & ADMINISTRATIVE INFO =====
     ("tax_related_information", TaxRelatedInformation),
-    # ("utility_connections", UtilityConnections),
+    # ===== LOCATION & VERIFICATION =====
     ("gis_information", GISInformation),
     ("smart_addressing", SmartAddressing),
     ("verification", Verification),
+    # ===== SURVEYOR NOTES =====
     ("surveyor_remarks", SurveyorRemarks),
+    # ("occupier_details", OccupierDetails),
+    # ("usage_details", UsageDetails),
+    # ("utility_connections", UtilityConnections),
     # ("owner_declaration", OwnerDeclaration),
+]
+
+DOCUMENT_TYPE_COLUMNS = [
+    ("aadhaar_copy", "Aadhaar Card"),
+    ("electricity_bill", "Electricity Bill"),
+    ("water_bill", "Water Bill"),
+    ("sale_deed", "Sale Deed"),
+    ("property_tax_receipt", "Property Tax Receipt"),
+    ("building_permission", "Building Permission"),
+    ("other_documents", "Other Documents"),
 ]
 
 LAND_BUILDING_SECTION_MODELS = [
@@ -121,6 +138,19 @@ COLUMN_DISPLAY_NAMES = {
     "level_name": "Floor",
 }
 
+COLUMN_DISPLAY_NAMES.update({
+    column_name: display_name
+    for column_name, display_name in DOCUMENT_TYPE_COLUMNS
+})
+
+# Computed columns
+COMPUTED_COLUMNS = ["open_area", "floor_details"]
+COMPUTED_COLUMN_NAMES = {
+    "open_area": "Open Area",
+    "floor_details": "Floor Details",
+}
+COLUMN_DISPLAY_NAMES.update(COMPUTED_COLUMN_NAMES)
+
 # Survey information display names
 COLUMN_DISPLAY_NAMES.update({
     "survey_id": "Survey ID",
@@ -146,6 +176,45 @@ COLUMN_DISPLAY_NAMES.update({
 
 # Preferred column ordering per section (columns listed first, remaining columns follow)
 SECTION_COLUMN_PREFERRED_ORDER: dict[str, list[str]] = {
+    "survey_information": [
+        "survey_id",
+        "survey_date",
+        "surveyor_id",
+        "surveyor_name",
+        "property_location",
+        "zone",
+        "ward_no",
+        "colony_locality",
+        "street_road_name",
+        "lane_no",
+        "digital_door_number",
+        "tax_rate_zone",
+        "gps_latitude",
+        "gps_longitude",
+    ],
+    "land_building_information": [
+        "total_builtup_area",
+        "plot_area",
+        "plinth_area",
+        "year_of_construction",
+        "building_age",
+    ],
+    "property_details": [
+        "property_type",
+        "property_sub_type",
+        "building_permission_available",
+        "latitude",
+        "longitude",
+    ],
+    "owner_details": [
+        "owner_name",
+        "father_husband_name",
+        "aadhaar_no",
+        "mobile_number",
+        "alternate_mobile",
+        "email_id",
+        "gender",
+    ],
     "land_building_area": [
         "level_name",
         "area",
@@ -157,29 +226,6 @@ SECTION_COLUMN_PREFERRED_ORDER: dict[str, list[str]] = {
         "tenant_mobile_number",
         "number_of_shops",
         "tenant_since",
-    ],
-    "land_building_information": [
-        "plot_area",
-        "plinth_area",
-        "total_builtup_area",
-        "year_of_construction",
-        "building_age",
-    ],
-    "survey_information": [
-        "survey_id",
-        "surveyor_id",
-        "surveyor_name",
-        "survey_date",
-        "property_location",
-        "tax_rate_zone",
-        "zone",
-        "ward_no",
-        "colony_locality",
-        "street_road_name",
-        "lane_no",
-        "digital_door_number",
-        "gps_latitude",
-        "gps_longitude",
     ],
 }
 
@@ -239,23 +285,39 @@ def _survey_headers() -> list[str]:
             clean_headers.append(h)
             seen.add(h)
 
-    # Remove any existing plot/plinth or GPS entries so we can place them at the end
+    # Remove movable columns so we can place them in the requested order.
     plot_col = "land_building_information.plot_area"
     plinth_col = "land_building_information.plinth_area"
+    total_builtup_col = "land_building_information.total_builtup_area"
+    building_age_col = "land_building_information.building_age"
     gps_lat = "survey_information.gps_latitude"
     gps_lng = "survey_information.gps_longitude"
 
-    for col in (plot_col, plinth_col, gps_lat, gps_lng):
+    for col in (plot_col, plinth_col, "open_area", "floor_details", gps_lat, gps_lng):
         if col in clean_headers:
             clean_headers.remove(col)
 
-    # Append plot/plinth then GPS columns just before the timestamp columns
-    final_headers = clean_headers + [plot_col, plinth_col, gps_lat, gps_lng]
+    document_headers = [f"documents_collected.{column_name}" for column_name, _ in DOCUMENT_TYPE_COLUMNS]
+
+    clean_headers = _insert_after(
+        clean_headers,
+        total_builtup_col,
+        [plot_col, plinth_col, "open_area"],
+    )
+    clean_headers = _insert_after(clean_headers, building_age_col, ["floor_details"])
+
+    # Append document and GPS columns before the timestamp columns.
+    final_headers = clean_headers + document_headers + [gps_lat, gps_lng]
 
     # Filter out any of those we couldn't find in models (keep only unique)
     final_headers = [h for i, h in enumerate(final_headers) if h and h not in final_headers[:i]]
 
     return final_headers + SURVEY_TIMESTAMP_HEADERS
+
+
+def _insert_after(headers: list[str], target: str, columns: list[str]) -> list[str]:
+    insert_at = headers.index(target) + 1 if target in headers else len(headers)
+    return headers[:insert_at] + columns + headers[insert_at:]
 
 
 def _land_building_headers() -> list[str]:
@@ -371,9 +433,8 @@ def _survey_rows(
         for section_name, model in SURVEY_SECTION_MODELS
         if model is not ParcelMaster
     }
-
-    # include land_building_information rows so survey sheet can include plot/plinth area
-    section_data["land_building_information"] = _rows_by_property_uid(db, LandBuildingInformation)
+    section_data["documents_collected"] = _rows_by_property_uid(db, DocumentsCollected)
+    section_data["land_building_area"] = _rows_by_property_uid(db, LandBuildingArea)
 
     return [
         _complete_survey_row(
@@ -441,9 +502,18 @@ def _complete_survey_row(
         "parcel_master": parcel,
     }
     for section_name, rows_by_uid in section_data.items():
-        section_objects[section_name] = _single_or_many_values(
-            rows_by_uid.get(parcel.property_uid, [])
-        )
+        if section_name == "documents_collected":
+            section_objects[section_name] = _document_values_for_property(
+                rows_by_uid.get(parcel.property_uid, [])
+            )
+        elif section_name == "land_building_area":
+            land_building_area_rows = rows_by_uid.get(parcel.property_uid, [])
+            section_objects[section_name] = _floor_details_for_property(land_building_area_rows)
+            section_objects["land_building_area_rows"] = land_building_area_rows
+        else:
+            section_objects[section_name] = _single_or_many_values(
+                rows_by_uid.get(parcel.property_uid, [])
+            )
 
     row.update(
         _section_values(
@@ -451,6 +521,15 @@ def _complete_survey_row(
             headers=headers,
         )
     )
+    
+    # Add computed columns
+    land_building_info = section_objects.get("land_building_information")
+    row["open_area"] = _calculate_open_area(
+        land_building_info,
+        section_objects.get("land_building_area_rows", []),
+    )
+    row["floor_details"] = section_objects.get("land_building_area", {}).get("floor_details")
+    
     return row
 
 
@@ -505,6 +584,9 @@ def _section_values(
     for header in headers:
         if header in IDENTIFIER_COLUMNS:
             continue
+        if header in COMPUTED_COLUMNS:
+            # Computed columns are already set in _complete_survey_row, skip here
+            continue
         section_name, column_name = header.split(".", 1)
         section_obj = section_objects.get(section_name)
         value = _section_column_value(section_obj, column_name)
@@ -515,6 +597,8 @@ def _section_values(
 def _section_column_value(section_obj: Any, column_name: str) -> Any:
     if not section_obj:
         return None
+    if isinstance(section_obj, dict):
+        return _path_value(column_name, section_obj.get(column_name))
     if isinstance(section_obj, list):
         values = [
             _path_value(column_name, _excel_value(getattr(row, column_name, None)))
@@ -523,6 +607,85 @@ def _section_column_value(section_obj: Any, column_name: str) -> Any:
         ]
         return " | ".join(str(value) for value in values)
     return _path_value(column_name, getattr(section_obj, column_name, None))
+
+
+def _document_values_for_property(rows: list[DocumentsCollected]) -> dict[str, Any]:
+    values: dict[str, Any] = {column_name: None for column_name, _ in DOCUMENT_TYPE_COLUMNS}
+    grouped_paths: dict[str, list[str]] = defaultdict(list)
+
+    for row in rows:
+        if not row.document_type or not getattr(row, "file_path", None):
+            continue
+        grouped_paths[row.document_type].append(row.file_path)
+
+    for column_name, _ in DOCUMENT_TYPE_COLUMNS:
+        paths = [
+            _prefix_document_path(path)
+            for path in grouped_paths.get(column_name, [])
+            if path not in (None, "")
+        ]
+        if paths:
+            values[column_name] = " | ".join(str(path) for path in paths)
+
+    return values
+
+
+def _floor_details_for_property(rows: list[LandBuildingArea]) -> dict[str, Any]:
+    """Aggregate floor/area details with </br> separator for multiple floors."""
+    if not rows:
+        return {"floor_details": None}
+
+    floor_strs = []
+    for row in rows:
+        parts = []
+        if row.level_name:
+            parts.append(f"Floor: {row.level_name}")
+        if row.area:
+            parts.append(f"Area: {row.area}")
+        if row.usage_type:
+            parts.append(f"Usage: {row.usage_type}")
+        if row.construction_type:
+            parts.append(f"Construction: {row.construction_type}")
+        if row.roof_type:
+            parts.append(f"Roof: {row.roof_type}")
+        if parts:
+            floor_strs.append(", ".join(parts))
+
+    if floor_strs:
+        return {"floor_details": "</br>".join(floor_strs)}
+    return {"floor_details": None}
+
+
+def _calculate_open_area(land_building_info: Any, land_building_areas: list[LandBuildingArea]) -> Any:
+    """Calculate open area as Plot Area - Ground Floor area."""
+    if not land_building_info:
+        return None
+
+    plot_area = getattr(land_building_info, "plot_area", None)
+    ground_floor_area = _ground_floor_area(land_building_areas)
+
+    if plot_area and ground_floor_area is not None:
+        try:
+            result = float(plot_area) - ground_floor_area
+            return result if result >= 0 else None
+        except (TypeError, ValueError):
+            return None
+    return None
+
+
+def _ground_floor_area(land_building_areas: list[LandBuildingArea]) -> float | None:
+    total = 0.0
+    found_ground_floor = False
+    for row in land_building_areas:
+        level_no = getattr(row, "level_no", None)
+        level_name = (getattr(row, "level_name", None) or "").strip().lower()
+        if level_no == 0 or level_name in {"ground", "ground floor", "gf", "g"}:
+            try:
+                total += float(getattr(row, "area", None))
+                found_ground_floor = True
+            except (TypeError, ValueError):
+                continue
+    return total if found_ground_floor else None
 
 
 def _path_value(column_name: str, value: Any) -> Any:
@@ -559,9 +722,19 @@ def _display_headers(headers: list[str]) -> list[str]:
 def _display_header(header: str) -> str:
     if header in IDENTIFIER_COLUMNS:
         return COLUMN_DISPLAY_NAMES.get(header, _title_from_name(header))
+    
+    if header in COMPUTED_COLUMNS:
+        return COMPUTED_COLUMN_NAMES.get(header, _title_from_name(header))
 
+    if "." not in header:
+        # Fallback for unexpected formats
+        return COLUMN_DISPLAY_NAMES.get(header, _title_from_name(header))
+    
     section_name, column_name = header.split(".", 1)
-    # section_display = SECTION_DISPLAY_NAMES.get(section_name, _title_from_name(section_name))
+    # For document columns, use the display name directly
+    if section_name == "documents_collected":
+        return COLUMN_DISPLAY_NAMES.get(column_name, _title_from_name(column_name))
+    # For other sections, use column display name
     column_display = COLUMN_DISPLAY_NAMES.get(column_name, _title_from_name(column_name))
     return f"{column_display}"
 

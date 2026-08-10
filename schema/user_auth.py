@@ -9,13 +9,13 @@ class UserCreate(BaseModel):
     surveyor_name: str
     surveyor_name_hindi: str
     role: str
-    surveyor_id: str
     email: str
     mobile: str
     zone: str
     zone_hindi: str
     ward: str
     ward_hindi: str
+    target: int = 0
     
 
 
@@ -49,3 +49,11 @@ class UserLogout(BaseModel):
 
 class RefreshTokenRequest(BaseModel):
     refresh_token: str
+
+class SurveyorResponse(BaseModel):
+    username: str
+    status: str
+    role: str
+    surveyor_name: str | None = None
+    surveyor_id: str | None = None
+    target: str | None = None
