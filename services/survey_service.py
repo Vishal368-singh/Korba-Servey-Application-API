@@ -1,8 +1,10 @@
 import re
 from datetime import date, datetime
+from urllib import request
+from schema.survey_track_status import ApproveRejectSurveyRequest
 from utils.helper import multipart_to_survey_payload, repoint_property_uid, to_dict, to_str_or_none, first_item,  sanitize_for_model, apply_model_defaults, upsert_by_property_uid, upsert_land_building_area, upsert_document_record, extract_land_building_areas, find_existing_parcel_for_survey
 from utils.generate_id import generate_unique_id
-from sqlalchemy import or_
+from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
 from fastapi import HTTPException, status
@@ -731,8 +733,6 @@ class SurveyService:
         except Exception as e:
             self.db.rollback()
             raise e
-       
-    
         
     # Get Approved Survey Data In detailed By Surveyor ID
     def get_approved_survey_data_by_surveyor_id(self, surveyor_id: str):
@@ -1057,3 +1057,99 @@ class SurveyService:
         except Exception:
             self.db.rollback()
             raise
+
+
+
+    # Approve & reject survey by survey ID
+    def approve_reject_survey(
+    self,
+    request: ApproveRejectSurveyRequest
+):
+        try:
+            survey_status = (
+                self.db.query(SurveyTrackStatus)
+                .filter(
+                    SurveyTrackStatus.survey_id == request.survey_id
+                )
+                .first()
+            )
+
+            if not survey_status:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Survey not found."
+                )
+
+            # Approve
+            if request.action == "approve":
+
+                survey_status.survey_status = "Approved"
+                survey_status.approved_by = request.approved_by
+                survey_status.approver_id = request.approver_id
+                survey_status.reason = None
+                survey_status.reason_remark = None
+
+            # Reject
+            else:
+
+                survey_status.survey_status = "Rejected"
+                survey_status.approved_by = request.approved_by
+                survey_status.approver_id = request.approver_id
+                survey_status.reason = request.reason
+                survey_status.reason_remark = request.reason_remark
+            
+            survey_status.updated_at = datetime.utcnow()
+
+            self.db.commit()
+            self.db.refresh(survey_status)
+
+            return {
+                "survey_id": survey_status.survey_id,
+                "status": survey_status.survey_status
+            }
+
+        except HTTPException:
+            self.db.rollback()
+            raise
+
+        except SQLAlchemyError:
+            self.db.rollback()
+            raise
+        
+    # Get Count of Approved, Pending and Rejected Surveys 
+    def get_survey_status_count(self):
+        try:
+            query = (
+                self.db.query(
+                    SurveyTrackStatus.survey_status,
+                    func.count(SurveyTrackStatus.survey_status).label("count")
+                )
+                .join(
+                    SurveyInformation,
+                    SurveyTrackStatus.survey_id == SurveyInformation.survey_id
+                )
+                .group_by(SurveyTrackStatus.survey_status)
+            )
+
+            results = query.all()
+
+            status_counts = {
+                "Total": 0,
+                "Approved": 0,
+                "Pending": 0,
+                "Rejected": 0
+            }
+
+            for status, count in results:
+                if status in status_counts:
+                    status_counts[status] = count
+
+            status_counts["Total"] = sum(status_counts.values())
+
+            return {
+                "status_counts": status_counts
+            }
+
+        except Exception as e:
+            self.db.rollback()
+            raise e

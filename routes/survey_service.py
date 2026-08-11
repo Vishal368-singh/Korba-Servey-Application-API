@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from auth import verify_token
 from core.database import get_db
 from schema.export_schema import SurveyExcelRequest
+from schema.survey_track_status import ApproveRejectSurveyRequest
 from services.survey_service import SurveyService
 from utils.export_excel import generate_survey_land_building_excel
 from utils.helper import multipart_to_survey_payload
@@ -159,7 +160,7 @@ def generate_survey_excel(
     output_dir = Path("documents/reports")
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    output_file = output_dir / "survey_data.xlsx"
+    output_file = output_dir / "Complete_Property_Details.xlsx"
 
     # Delete previous report if it exists
     if output_file.exists():
@@ -179,6 +180,21 @@ def generate_survey_excel(
         "download_url": f"{document_prefix}documents/reports/{output_file.name}"
     }
 
+
+@router.post("/survey-approve-reject-by-surveyid")
+def approve_reject_survey_by_survey_id(
+    request: ApproveRejectSurveyRequest,
+    db: Session = Depends(get_db),
+):
+    return SurveyService(db).approve_reject_survey(request)
+
+@router.post("/survey-status-count")
+def get_survey_status_count(
+    db: Session = Depends(get_db),
+):
+    return SurveyService(db).get_survey_status_count()
+
+    
 # {
 #   "updated_at_from": "2026-08-01",
 #   "updated_at_to": "2026-08-04"

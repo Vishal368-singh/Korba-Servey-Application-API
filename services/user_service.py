@@ -9,6 +9,19 @@ class UserService:
         self.db = db
 
     def create_user(self, request: UserCreate):
+        
+        # Check if the user already exists
+        existing_user = (
+            self.db.query(UserAuth)
+            .filter(UserAuth.username == request.username)
+            .first()
+        )   
+        
+        # logic to handle existing user
+        if existing_user:
+            return {
+                "message": "User already exists",
+            }
 
         user = UserAuth(
             username=request.username,
@@ -62,6 +75,7 @@ class UserService:
             "zone_hindi": user.zone_hindi,
             "ward_hindi": user.ward_hindi,
             "target": user.target,
+            "status": user.status
         }
     
     def sync_sqlite_user(self, request: UserSync):
@@ -158,6 +172,7 @@ class UserService:
 
 
     def get_surveyor_list(self):
+        
         surveyors = self.db.query(UserAuth).filter(UserAuth.role == "Surveyor").all()
         
         return [

@@ -1,7 +1,7 @@
 from datetime import datetime
-from typing import Optional
+from typing import Literal, Optional
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator, Field
 
 
 class SurveyTrackStatusBase(BaseModel):
@@ -32,3 +32,26 @@ class SurveyTrackStatusResponse(SurveyTrackStatusBase):
     updated_at: Optional[datetime] = None
 
     model_config = ConfigDict(from_attributes=True)
+    
+    
+class ApproveRejectSurveyRequest(BaseModel):
+    survey_id: str = Field(..., min_length=1)
+    action: Literal["approve", "reject"]
+    approved_by: str = Field(..., min_length=1)
+    approver_id: str = Field(..., min_length=1)
+
+    reason: str | None = None
+    reason_remark: str | None = None
+
+    @model_validator(mode="after")
+    def validate_rejection(self):
+        if self.action == "reject":
+            if not self.reason:
+                raise ValueError("Reason is required when rejecting a survey.")
+
+            if not self.reason_remark:
+                raise ValueError(
+                    "Reason remark is required when rejecting a survey."
+                )
+
+        return self

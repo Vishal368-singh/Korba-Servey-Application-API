@@ -10,6 +10,7 @@ from dotenv import get_key, load_dotenv
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from models.documents_collected import DocumentsCollected
@@ -27,6 +28,7 @@ from models.survey_information import SurveyInformation
 from models.tax_related_information import TaxRelatedInformation
 # from models.usage_details import UsageDetails
 # from models.utility_connections import UtilityConnections
+from models.utility_connections import UtilityConnections
 from models.verification import Verification
 
 
@@ -42,8 +44,8 @@ SURVEY_TIMESTAMP_HEADERS = [
 ]
 
 LAND_BUILDING_TIMESTAMP_HEADERS = [
-    "land_building_information.created_at",
-    "land_building_information.updated_at",
+    "land_building_area.created_at",
+    "land_building_area.updated_at",
 ]
 
 DOCUMENT_PREFIX = get_key(".env", "document_prefix") or ""
@@ -78,6 +80,7 @@ SURVEY_SECTION_MODELS = [
     ("owner_details", OwnerDetails),
     # ===== TAX & ADMINISTRATIVE INFO =====
     ("tax_related_information", TaxRelatedInformation),
+    ("utility_connections", UtilityConnections),
     # ===== LOCATION & VERIFICATION =====
     ("gis_information", GISInformation),
     ("smart_addressing", SmartAddressing),
@@ -86,7 +89,6 @@ SURVEY_SECTION_MODELS = [
     ("surveyor_remarks", SurveyorRemarks),
     # ("occupier_details", OccupierDetails),
     # ("usage_details", UsageDetails),
-    # ("utility_connections", UtilityConnections),
     # ("owner_declaration", OwnerDeclaration),
 ]
 
@@ -130,12 +132,15 @@ COLUMN_DISPLAY_NAMES = {
     "existing_property_id": "Existing Property ID",
     "father_husband_name": "Father/Husband Name",
     "aadhaar_no": "Aadhaar No",
-    "gps_latitude": "GPS Latitude",
-    "gps_longitude": "GPS Longitude",
+    "gps_latitude": "Property Latitude",
+    "gps_longitude": "Property Longitude",
+    "current_latitude": "Current Location Latitude",
+    "current_longitude": "Current Location Longitude",
     "ddn_generated": "DDN Generated",
     "ddn_sticker_affixed": "DDN Sticker Affixed",
     "qr_code_affixed": "QR Code Affixed",
     "level_name": "Floor",
+    "area": "Builtup Area",
 }
 
 COLUMN_DISPLAY_NAMES.update({
@@ -144,10 +149,11 @@ COLUMN_DISPLAY_NAMES.update({
 })
 
 # Computed columns
-COMPUTED_COLUMNS = ["open_area", "floor_details"]
+COMPUTED_COLUMNS = ["open_area", "floor_details", "verification_summary"]
 COMPUTED_COLUMN_NAMES = {
     "open_area": "Open Area",
     "floor_details": "Floor Details",
+    "verification_summary": "Verification",
 }
 COLUMN_DISPLAY_NAMES.update(COMPUTED_COLUMN_NAMES)
 
@@ -172,6 +178,26 @@ COLUMN_DISPLAY_NAMES.update({
     "plot_area": "Plot Area",
     "plinth_area": "Plinth Area",
 })
+
+# Utility connection display names
+COLUMN_DISPLAY_NAMES.update({
+    "is_water_connection": "Water Connection",
+    "sewerage_type": "Sewerage Type",
+    "door_to_door_collection": "Door to Door Collection",
+    "electricity_consumer_no": "Electricity Consumer",
+    "gas_connection": "Gas Connection",
+})
+
+VERIFICATION_FLAG_DISPLAY_NAMES = {
+    "unassessed_property": "Unassessed Property",
+    "under_assessed_property": "Under Assessed Property",
+    "property_use_changed": "Property Use Changed",
+    "additional_floor_constructed": "Additional Floor Constructed",
+    "boundary_changed": "Boundary Changed",
+    "ownership_changed": "Ownership Changed",
+    "demolished_property": "Demolished Property",
+    "new_property": "New Property",
+}
 
 
 # Preferred column ordering per section (columns listed first, remaining columns follow)
@@ -232,7 +258,7 @@ SECTION_COLUMN_PREFERRED_ORDER: dict[str, list[str]] = {
 
 def generate_survey_land_building_excel(
     db: Session,
-    output_path: str | Path = "survey_Data.xlsx",
+    output_path: str | Path = " Complete_Property_Details.xlsx",
     updated_at_from: str | date | datetime | None = None,
     updated_at_to: str | date | datetime | None = None,
 ) -> Path:
@@ -242,7 +268,7 @@ def generate_survey_land_building_excel(
 
     workbook = Workbook()
     survey_sheet = workbook.active
-    survey_sheet.title = "Survey Information"
+    survey_sheet.title = "Property Details"
     land_sheet = workbook.create_sheet("Land & Building Details")
     documents_sheet = workbook.create_sheet("Documents")
 
@@ -269,45 +295,77 @@ def generate_survey_land_building_excel(
 
 def generate_excel_file(
     db: Session,
-    output_path: str | Path = "survey_Data.xlsx",
+    output_path: str | Path = " Complete_Property_Details.xlsx",
 ) -> Path:
     return generate_survey_land_building_excel(db=db, output_path=output_path)
 
 
 def _survey_headers() -> list[str]:
-    headers = _prefixed_headers(SURVEY_SECTION_MODELS)
-
-    # Build a clean header list without duplicates
-    seen = set()
-    clean_headers: list[str] = []
-    for h in headers:
-        if h not in seen:
-            clean_headers.append(h)
-            seen.add(h)
-
-    # Remove movable columns so we can place them in the requested order.
-    plot_col = "land_building_information.plot_area"
-    plinth_col = "land_building_information.plinth_area"
-    total_builtup_col = "land_building_information.total_builtup_area"
-    building_age_col = "land_building_information.building_age"
-    gps_lat = "survey_information.gps_latitude"
-    gps_lng = "survey_information.gps_longitude"
-
-    for col in (plot_col, plinth_col, "open_area", "floor_details", gps_lat, gps_lng):
-        if col in clean_headers:
-            clean_headers.remove(col)
-
     document_headers = [f"documents_collected.{column_name}" for column_name, _ in DOCUMENT_TYPE_COLUMNS]
 
-    clean_headers = _insert_after(
-        clean_headers,
-        total_builtup_col,
-        [plot_col, plinth_col, "open_area"],
-    )
-    clean_headers = _insert_after(clean_headers, building_age_col, ["floor_details"])
-
-    # Append document and GPS columns before the timestamp columns.
-    final_headers = clean_headers + document_headers + [gps_lat, gps_lng]
+    final_headers = [
+        "parcel_no",
+        "property_id",
+        "existing_property_id",
+        "survey_information.survey_id",
+        "survey_information.survey_date",
+        "survey_information.surveyor_id",
+        "survey_information.surveyor_name",
+        "survey_information.zone",
+        "survey_information.ward_no",
+        "survey_information.colony_locality",
+        "survey_information.street_road_name",
+        "survey_information.lane_no",
+        "survey_information.tax_rate_zone",
+        "survey_information.property_location",
+        "land_building_information.plot_area",
+        "land_building_information.plinth_area",
+        "land_building_information.total_builtup_area",
+        "open_area",
+        "owner_details.owner_name",
+        "owner_details.father_husband_name",
+        "owner_details.mobile_number",
+        "owner_details.alternate_mobile",
+        "owner_details.email",
+        "owner_details.correspondence_address",
+        "owner_details.pincode",
+        "property_details.building_permission_available",
+        "property_details.property_status",
+        "property_details.property_ownership",
+        "land_building_information.year_of_construction",
+        "land_building_information.building_age",
+        "floor_details",
+        "tax_related_information.existing_property_tax_no",
+        "tax_related_information.tax_paid_till",
+        "tax_related_information.outstanding_tax",
+        "tax_related_information.exempted_property",
+        "tax_related_information.exemption_category",
+        "utility_connections.is_water_connection",
+        "utility_connections.sewerage_type",
+        "utility_connections.door_to_door_collection",
+        "utility_connections.electricity_consumer_no",
+        "utility_connections.gas_connection",
+        "gis_information.gis_property_polygon_available",
+        "gis_information.property_boundary_verified",
+        "gis_information.geo_tag_completed",
+        "gis_information.property_photo_path",
+        "gis_information.front_elevation_photo_path",
+        "gis_information.name_plate_photo_path",
+        "survey_information.digital_door_number",
+        "smart_addressing.ddn_generated",
+        "smart_addressing.ddn_sticker_affixed",
+        "smart_addressing.qr_code_affixed",
+        "smart_addressing.street_code",
+        "smart_addressing.building_sequence_no",
+        "verification_summary",
+        "owner_details.aadhaar_no",
+        *document_headers,
+        "surveyor_remarks.surveyor_remarks",
+        "survey_information.gps_latitude",
+        "survey_information.gps_longitude",
+        "survey_information.current_latitude",
+        "survey_information.current_longitude",
+    ]
 
     # Filter out any of those we couldn't find in models (keep only unique)
     final_headers = [h for i, h in enumerate(final_headers) if h and h not in final_headers[:i]]
@@ -315,13 +373,24 @@ def _survey_headers() -> list[str]:
     return final_headers + SURVEY_TIMESTAMP_HEADERS
 
 
-def _insert_after(headers: list[str], target: str, columns: list[str]) -> list[str]:
-    insert_at = headers.index(target) + 1 if target in headers else len(headers)
-    return headers[:insert_at] + columns + headers[insert_at:]
-
-
 def _land_building_headers() -> list[str]:
-    return _prefixed_headers(LAND_BUILDING_SECTION_MODELS) + LAND_BUILDING_TIMESTAMP_HEADERS
+    return [
+        "parcel_no",
+        "property_id",
+        "existing_property_id",
+        "land_building_area.level_name",
+        "land_building_area.area",
+        "land_building_area.usage_type",
+        "land_building_area.usage_factor",
+        "land_building_area.construction_type",
+        "land_building_area.roof_type",
+        "land_building_area.tenant_name",
+        "land_building_area.tenant_mobile_number",
+        "land_building_area.number_of_shops",
+        "land_building_area.tenant_since",
+        "land_building_area.surveyor_id",
+        *LAND_BUILDING_TIMESTAMP_HEADERS,
+    ]
 
 
 def _prefixed_headers(section_models: list[tuple[str, Any]]) -> list[str]:
@@ -366,7 +435,11 @@ def _documents_rows(
 ) -> list[dict[str, Any]]:
     headers = _documents_headers()
     start_dt, end_dt = _normalize_updated_at_range(updated_at_from, updated_at_to)
-    docs_query = db.query(DocumentsCollected)
+    docs_query = db.query(DocumentsCollected).join(
+        SurveyInformation,
+        SurveyInformation.property_uid == DocumentsCollected.property_uid,
+    )
+    docs_query = _filter_present_survey_id(docs_query)
     if start_dt is not None:
         docs_query = docs_query.filter(DocumentsCollected.updated_at >= start_dt)
     if end_dt is not None:
@@ -422,7 +495,11 @@ def _survey_rows(
 ) -> list[dict[str, Any]]:
     headers = _survey_headers()
     start_dt, end_dt = _normalize_updated_at_range(updated_at_from, updated_at_to)
-    parcels_query = db.query(ParcelMaster)
+    parcels_query = db.query(ParcelMaster).join(
+        SurveyInformation,
+        SurveyInformation.property_uid == ParcelMaster.property_uid,
+    )
+    parcels_query = _filter_present_survey_id(parcels_query)
     if start_dt is not None:
         parcels_query = parcels_query.filter(ParcelMaster.updated_at >= start_dt)
     if end_dt is not None:
@@ -453,7 +530,11 @@ def _land_building_rows(
 ) -> list[dict[str, Any]]:
     headers = _land_building_headers()
     start_dt, end_dt = _normalize_updated_at_range(updated_at_from, updated_at_to)
-    parcels_query = db.query(ParcelMaster)
+    parcels_query = db.query(ParcelMaster).join(
+        SurveyInformation,
+        SurveyInformation.property_uid == ParcelMaster.property_uid,
+    )
+    parcels_query = _filter_present_survey_id(parcels_query)
     if start_dt is not None:
         parcels_query = parcels_query.filter(ParcelMaster.updated_at >= start_dt)
     if end_dt is not None:
@@ -490,6 +571,13 @@ def _land_building_rows(
             )
 
     return rows
+
+
+def _filter_present_survey_id(query: Any) -> Any:
+    return query.filter(
+        SurveyInformation.survey_id.isnot(None),
+        func.trim(SurveyInformation.survey_id) != "",
+    )
 
 
 def _complete_survey_row(
@@ -529,6 +617,9 @@ def _complete_survey_row(
         section_objects.get("land_building_area_rows", []),
     )
     row["floor_details"] = section_objects.get("land_building_area", {}).get("floor_details")
+    row["verification_summary"] = _verification_summary_for_property(
+        section_objects.get("verification")
+    )
     
     return row
 
@@ -606,7 +697,37 @@ def _section_column_value(section_obj: Any, column_name: str) -> Any:
             if getattr(row, column_name, None) not in (None, "")
         ]
         return " | ".join(str(value) for value in values)
+    utility_value = _utility_connection_value(section_obj, column_name)
+    if utility_value is not None:
+        return utility_value
     return _path_value(column_name, getattr(section_obj, column_name, None))
+
+
+def _utility_connection_value(section_obj: Any, column_name: str) -> Any:
+    utility_columns = {
+        "is_water_connection": ("is_water_connection", "water_connection_no"),
+        "sewerage_type": ("sewer_connection", "sewerage_type"),
+        "door_to_door_collection": ("door_to_door_collection", "door_collection_type"),
+        "electricity_consumer_no": ("is_electricity_connection", "electricity_consumer_no"),
+        "gas_connection": ("gas_connection", "gas_connection_no"),
+    }
+    if not isinstance(section_obj, UtilityConnections) or column_name not in utility_columns:
+        return None
+
+    flag_column, value_column = utility_columns[column_name]
+    if not _is_yes_value(getattr(section_obj, flag_column, None)):
+        return "No"
+
+    value = getattr(section_obj, value_column, None)
+    return value if value not in (None, "") else None
+
+
+def _is_yes_value(value: Any) -> bool:
+    if isinstance(value, bool):
+        return value
+    if value is None:
+        return False
+    return str(value).strip().lower() in {"yes", "y", "true", "1"}
 
 
 def _document_values_for_property(rows: list[DocumentsCollected]) -> dict[str, Any]:
@@ -671,6 +792,19 @@ def _calculate_open_area(land_building_info: Any, land_building_areas: list[Land
         except (TypeError, ValueError):
             return None
     return None
+
+
+def _verification_summary_for_property(verification: Any) -> str | None:
+    if not verification:
+        return None
+
+    verification_rows = verification if isinstance(verification, list) else [verification]
+    selected_flags = [
+        display_name
+        for column_name, display_name in VERIFICATION_FLAG_DISPLAY_NAMES.items()
+        if any(getattr(row, column_name, None) for row in verification_rows)
+    ]
+    return " | ".join(selected_flags) if selected_flags else None
 
 
 def _ground_floor_area(land_building_areas: list[LandBuildingArea]) -> float | None:

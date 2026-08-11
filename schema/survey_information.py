@@ -23,6 +23,8 @@ class SurveyInformationBase(BaseModel):
     digital_door_number: str | None = None
     gps_latitude: float
     gps_longitude: float
+    current_latitude: float | None = None
+    current_longitude: float | None = None
 
 
 class SurveyInformationCreate(SurveyInformationBase):
@@ -45,6 +47,8 @@ class SurveyInformationUpdate(BaseModel):
     gps_latitude: float | None = None
     existing_property_id: str | None = None
     gps_longitude: float | None = None
+    current_latitude: float | None = None
+    current_longitude: float | None = None
 
 
 class SurveyInformationResponse(SurveyInformationBase):

@@ -119,6 +119,16 @@ class SurveyInformation(Base, TimestampMixin):
        nullable=True
     )
     
+    current_longitude: Mapped[float] = mapped_column(
+            Numeric(10, 7),
+           nullable=True
+        )
+    
+    current_latitude: Mapped[float] = mapped_column(
+        Numeric(10, 7),
+        nullable=True
+    )
+    
     
        # Relationship
     parcel = relationship(

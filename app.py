@@ -1,4 +1,8 @@
+from urllib import request
+
 from fastapi import FastAPI, Request
+from fastapi.encoders import jsonable_encoder
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import HTTPException as FastAPIHTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
@@ -44,27 +48,6 @@ async def log_response_middleware(request: Request, call_next):
     return response
 
 
-@app.exception_handler(RequestValidationError)
-async def validation_exception_handler(request: Request, exc: RequestValidationError):
-    try:
-        body = await request.json()
-    except Exception:
-        body = await request.body()
-
-    logger.error(
-        "422 validation error on %s %s | errors=%s | body=%s",
-        request.method,
-        request.url.path,
-        exc.errors(),
-        body,
-    )
-
-    return JSONResponse(
-        status_code=422,
-        content={"detail": exc.errors()},
-    )
-
-
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(request: Request, exc: StarletteHTTPException):
     body = None
@@ -108,6 +91,38 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     )
 
 
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(request, exc):
+
+    errors = []
+
+    for error in exc.errors():
+        message = error.get("msg", "Invalid value.")
+
+        if message.startswith("Value error, "):
+            message = message.replace("Value error, ", "", 1)
+
+        errors.append(message)
+
+    if len(errors) == 1:
+        return JSONResponse(
+            status_code=422,
+            content={
+                "success": False,
+                "message": errors[0]
+            }
+        )
+
+    return JSONResponse(
+        status_code=422,
+        content={
+            "success": False,
+            "message": "Validation failed.",
+            "errors": errors
+        }
+    )
+    
+    
 @app.get("/", tags=["Home"])
 def home():
     return {
