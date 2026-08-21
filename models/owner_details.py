@@ -51,6 +51,16 @@ class OwnerDetails(Base, TimestampMixin):
         String(6),
         nullable=True
     )
+    
+    respondent_name: Mapped[str | None] = mapped_column(
+        String(200),
+        nullable=True
+    )
+    
+    relationship_with_respondent: Mapped[str | None] = mapped_column(
+        String(200),
+        nullable=True
+    )
 
     correspondence_address: Mapped[str] = mapped_column(
         String(500),

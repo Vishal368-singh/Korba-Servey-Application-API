@@ -1,13 +1,45 @@
-import re
-from datetime import date, datetime
-from urllib import request
-from schema.survey_track_status import ApproveRejectSurveyRequest
-from utils.helper import multipart_to_survey_payload, repoint_property_uid, to_dict, to_str_or_none, first_item,  sanitize_for_model, apply_model_defaults, upsert_by_property_uid, upsert_land_building_area, upsert_document_record, extract_land_building_areas, find_existing_parcel_for_survey
-from utils.generate_id import generate_unique_id
-from sqlalchemy import func, or_
-from sqlalchemy.orm import Session
-from sqlalchemy.exc import SQLAlchemyError
+from datetime import datetime
+
+import dotenv
 from fastapi import HTTPException, status
+from sqlalchemy import func, or_
+from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.orm import Session
+
+from models import (
+    DocumentsCollected,
+    GISInformation,
+    LandBuildingArea,
+    LandBuildingInformation,
+    OwnerDetails,
+    ParcelMaster,
+    PropertyDetails,
+    SmartAddressing,
+    SurveyInformation,
+    SurveyTrackStatus,
+    SurveyorRemarks,
+    TaxRelatedInformation,
+    UserAuth,
+    UtilityConnections,
+    Verification,
+)
+from schema.survey_track_status import ApproveRejectSurveyRequest
+from utils.generate_id import generate_unique_id
+from utils.helper import (
+    apply_model_defaults,
+    extract_land_building_areas,
+    find_existing_parcel_for_survey,
+    first_item,
+    multipart_to_survey_payload,
+    repoint_property_uid,
+    sanitize_for_model,
+    to_dict,
+    to_str_or_none,
+    upsert_by_property_uid,
+    upsert_document_record,
+    upsert_land_building_area,
+)
+from utils.survey_constants import MODEL_MAPPING
 from .upload_service import (
     DOCUMENT_FIELDS,
     save_base64_documents,
@@ -15,34 +47,10 @@ from .upload_service import (
     save_single_upload_image,
     save_upload_documents,
 )
-from sqlalchemy.inspection import inspect
-from utils.survey_constants import (
-    MODEL_MAPPING,
-    MODEL_DEFAULTS,
-)
-from models import (
-    ParcelMaster,
-    SurveyInformation,
-    OwnerDetails,
-    # OccupierDetails,
-    PropertyDetails,
-    LandBuildingInformation,
-    LandBuildingArea,
-    # UsageDetails,
-    TaxRelatedInformation,
-    UtilityConnections,
-    GISInformation,
-    SmartAddressing,
-    Verification,
-    DocumentsCollected,
-    SurveyorRemarks,
-    UserAuth,
-    SurveyTrackStatus,
-    # OwnerDeclaration,
-)
-import dotenv
+
 
 document_prefix = dotenv.get_key(".env", "document_prefix")
+
 
 class SurveyService:
     RESPONSE_EXCLUDED_FIELDS = {
@@ -331,7 +339,7 @@ class SurveyService:
             raise
 
 
-    # Icrement the completed survey count for the surveyor in UserAuth table
+    # Increment the completed survey count for the surveyor in the UserAuth table
     def _increment_surveyor_completed(self, surveyor_id: str | None):
         surveyor_id = to_str_or_none(surveyor_id)
         if not surveyor_id:
@@ -402,9 +410,14 @@ class SurveyService:
 
         return self.save_complete_survey(payload, files_are_uploads=True)
 
-    # Get Approved Survey Data In Summary By Surveyor ID
-    def get_approved_survey_data(self, surveyor_id: str):
-        try:   
+    # Get approved survey data in summary by surveyor ID
+    def get_approved_survey_data(
+    self,
+    surveyor_id: str,
+    page: int = 1,
+    limit: int = 10
+    ):
+        try:
             query = (
                 self.db.query(
                     SurveyInformation.parcel_no,
@@ -417,15 +430,30 @@ class SurveyService:
                 )
                 .join(
                     SurveyTrackStatus,
-                    SurveyInformation.survey_id == SurveyTrackStatus.survey_id
+                    SurveyInformation.survey_id == SurveyTrackStatus.survey_id,
                 )
-                .filter(SurveyTrackStatus.survey_status == "Approved")
+                .filter(
+                    SurveyTrackStatus.survey_status == "Approved"
+                )
             )
 
             if surveyor_id is not None:
-                query = query.filter(SurveyInformation.surveyor_id == surveyor_id)
+                query = query.filter(
+                    SurveyInformation.surveyor_id == surveyor_id
+                )
 
-            survey_rows = query.all()
+            # Total records before pagination
+            total_surveys = query.count()
+
+            # Pagination
+            offset = (page - 1) * limit
+
+            survey_rows = (
+                query
+                .offset(offset)
+                .limit(limit)
+                .all()
+            )
 
             surveys = {
                 row.survey_id: {
@@ -436,13 +464,29 @@ class SurveyService:
                     "surveyor_id": row.surveyor_id,
                     "zone": row.zone,
                     "survey_date": row.survey_date,
+                    "status": "Approved"
                 }
                 for row in survey_rows
             }
+
+            total_pages = (
+                (total_surveys + limit - 1) // limit
+                if limit > 0 else 0
+            )
+
             return {
                 "success": True,
                 "surveyor_id": surveyor_id,
-                "total_surveys": len(surveys),
+
+                "pagination": {
+                    "page": page,
+                    "limit": limit,
+                    "total_surveys": total_surveys,
+                    "total_pages": total_pages,
+                    "has_next": page < total_pages,
+                    "has_previous": page > 1,
+                },
+
                 "surveys": surveys,
             }
 
@@ -518,11 +562,16 @@ class SurveyService:
             self.db.rollback()
             raise e
 
-     # Get Pending or Rejected Survey Data In Summary By Surveyor ID
-   
-    # Get Pending or Rejected Survey Data In Summary By Surveyor ID
-    def get_pending_rejected_survey_data(self, surveyor_id: str):
+    # Get pending or rejected survey data in summary by surveyor ID
+    def get_pending_rejected_survey_data(
+    self,
+    surveyor_id: str,
+    pending_page: int = 1,
+    rejected_page: int = 1,
+    limit: int = 10
+    ):
         try:
+            # Base query
             query = (
                 self.db.query(
                     SurveyInformation.parcel_no,
@@ -539,22 +588,62 @@ class SurveyService:
                     SurveyInformation.survey_id == SurveyTrackStatus.survey_id,
                 )
                 .filter(
-                    SurveyTrackStatus.survey_status.in_(["Pending", "Rejected"])
+                    SurveyTrackStatus.survey_status.in_(
+                        ["Pending", "Rejected"]
+                    )
                 )
             )
-  
-            if surveyor_id is not None:
+
+            if surveyor_id:
                 query = query.filter(
                     SurveyInformation.surveyor_id == surveyor_id
                 )
 
-            survey_rows = query.all()
+            # Separate queries
+            pending_query = query.filter(
+                SurveyTrackStatus.survey_status == "Pending"
+            )
 
+            rejected_query = query.filter(
+                SurveyTrackStatus.survey_status == "Rejected"
+            )
+
+            # Total counts
+            total_pending = pending_query.count()
+            total_rejected = rejected_query.count()
+
+            # -----------------------------
+            # Pending Pagination
+            # -----------------------------
+            pending_offset = (pending_page - 1) * limit
+
+            pending_rows = (
+                pending_query
+                .offset(pending_offset)
+                .limit(limit)
+                .all()
+            )
+
+            # -----------------------------
+            # Rejected Pagination
+            # -----------------------------
+            rejected_offset = (rejected_page - 1) * limit
+
+            rejected_rows = (
+                rejected_query
+                .offset(rejected_offset)
+                .limit(limit)
+                .all()
+            )
+
+            # -----------------------------
+            # Build Pending
+            # -----------------------------
             pending_surveys = {}
-            rejected_surveys = {}
 
-            for row in survey_rows:
-                survey_data = {
+            for row in pending_rows:
+
+                pending_surveys[row.survey_id] = {
                     "parcel_no": row.parcel_no,
                     "property_uid": row.property_uid,
                     "survey_id": row.survey_id,
@@ -562,23 +651,64 @@ class SurveyService:
                     "surveyor_id": row.surveyor_id,
                     "zone": row.zone,
                     "survey_date": row.survey_date,
+                    "status": row.survey_status,
                 }
 
-                if row.survey_status == "Pending":
-                    pending_surveys[row.survey_id] = survey_data
+            # -----------------------------
+            # Build Rejected
+            # -----------------------------
+            rejected_surveys = {}
 
-                elif row.survey_status == "Rejected":
-                    rejected_surveys[row.survey_id] = survey_data
+            for row in rejected_rows:
 
+                rejected_surveys[row.survey_id] = {
+                    "parcel_no": row.parcel_no,
+                    "property_uid": row.property_uid,
+                    "survey_id": row.survey_id,
+                    "surveyor_name": row.surveyor_name,
+                    "surveyor_id": row.surveyor_id,
+                    "zone": row.zone,
+                    "survey_date": row.survey_date,
+                    "status": row.survey_status,
+                }
+
+            # -----------------------------
+            # Total Pages
+            # -----------------------------
+            pending_total_pages = (
+                (total_pending + limit - 1) // limit
+                if limit > 0 else 0
+            )
+
+            rejected_total_pages = (
+                (total_rejected + limit - 1) // limit
+                if limit > 0 else 0
+            )
+
+            # -----------------------------
+            # Response
+            # -----------------------------
             return {
                 "success": True,
                 "surveyor_id": surveyor_id,
+
                 "pending": {
-                    "total_surveys": len(pending_surveys),
+                    "total_surveys": total_pending,
+                    "page": pending_page,
+                    "limit": limit,
+                    "total_pages": pending_total_pages,
+                    "has_next": pending_page < pending_total_pages,
+                    "has_previous": pending_page > 1,
                     "surveys": pending_surveys,
                 },
+
                 "rejected": {
-                    "total_surveys": len(rejected_surveys),
+                    "total_surveys": total_rejected,
+                    "page": rejected_page,
+                    "limit": limit,
+                    "total_pages": rejected_total_pages,
+                    "has_next": rejected_page < rejected_total_pages,
+                    "has_previous": rejected_page > 1,
                     "surveys": rejected_surveys,
                 },
             }
@@ -586,11 +716,24 @@ class SurveyService:
         except Exception as e:
             self.db.rollback()
             raise e
-       
-    # Get pending/ rejected  Survey Data in detailed By Surveyor ID By mapping the propertyUID from Surveyinformation to all other sections
-    def get_pending_rejected_complete_survey_data_by_surveyor_id(self, surveyor_id: str):
+    
+    
+     # Get pending/rejected survey data in detail by surveyor ID
+   
+   
+    def get_pending_rejected_complete_survey_data_by_surveyor_id(
+        self,
+        surveyor_id: str,
+        pending_page: int = 1,
+        rejected_page: int = 1,
+        limit: int = 10
+    ):
         try:
-            query = (
+
+            # ---------------------------------------------------------
+            # Base Query
+            # ---------------------------------------------------------
+            base_query = (
                 self.db.query(
                     SurveyInformation,
                     SurveyTrackStatus.survey_status
@@ -600,56 +743,125 @@ class SurveyService:
                     SurveyInformation.survey_id == SurveyTrackStatus.survey_id
                 )
                 .filter(
-                    SurveyTrackStatus.survey_status.in_(["Pending", "Rejected"])
+                    SurveyTrackStatus.survey_status.in_(
+                        ["Pending", "Rejected"]
+                    )
                 )
             )
 
             if surveyor_id is not None:
-                query = query.filter(
+                base_query = base_query.filter(
                     SurveyInformation.surveyor_id == surveyor_id
                 )
 
-            survey_rows = query.all()
+            # ---------------------------------------------------------
+            # Separate Pending & Rejected Queries
+            # ---------------------------------------------------------
+            pending_query = base_query.filter(
+                SurveyTrackStatus.survey_status == "Pending"
+            )
+
+            rejected_query = base_query.filter(
+                SurveyTrackStatus.survey_status == "Rejected"
+            )
+
+            # ---------------------------------------------------------
+            # Total Counts
+            # ---------------------------------------------------------
+            total_pending = pending_query.count()
+            total_rejected = rejected_query.count()
+
+            # ---------------------------------------------------------
+            # Pending Pagination
+            # ---------------------------------------------------------
+            pending_offset = (pending_page - 1) * limit
+
+            pending_rows = (
+                pending_query
+                .offset(pending_offset)
+                .limit(limit)
+                .all()
+            )
+
+            # ---------------------------------------------------------
+            # Rejected Pagination
+            # ---------------------------------------------------------
+            rejected_offset = (rejected_page - 1) * limit
+
+            rejected_rows = (
+                rejected_query
+                .offset(rejected_offset)
+                .limit(limit)
+                .all()
+            )
 
             pending_surveys = {}
             rejected_surveys = {}
 
-            for survey_info, survey_status in survey_rows:
+            # ---------------------------------------------------------
+            # Process Pending + Rejected
+            # ---------------------------------------------------------
+            for survey_info, survey_status in pending_rows + rejected_rows:
+
                 property_uid = survey_info.property_uid
 
                 survey_data = {}
 
                 for section, model in MODEL_MAPPING.items():
+
                     if model is SurveyInformation:
                         data = survey_info
+
                     elif hasattr(model, "property_uid"):
                         data = (
                             self.db.query(model)
-                            .filter(model.property_uid == property_uid)
+                            .filter(
+                                model.property_uid == property_uid
+                            )
                             .first()
                         )
+
                     else:
                         data = None
 
                     if data:
-                        survey_data[section] = self._model_to_response_dict(data)
+                        survey_data[section] = (
+                            self._model_to_response_dict(data)
+                        )
 
+                # -----------------------------------------------------
+                # Land & Building Information
+                # -----------------------------------------------------
                 land_building_areas = (
                     self.db.query(LandBuildingArea)
                     .filter(
                         LandBuildingArea.property_uid == property_uid,
                         LandBuildingArea.area_type == "floor",
                     )
-                    .order_by(LandBuildingArea.level_no)
+                    .order_by(
+                        LandBuildingArea.level_no
+                    )
                     .all()
                 )
 
                 if land_building_areas:
-                    survey_data.setdefault("land_building_information", {})
-                    survey_data["land_building_information"]["floor_detail"] = (
-                        self._build_floor_detail_response(land_building_areas)
+
+                    survey_data.setdefault(
+                        "land_building_information",
+                        {}
                     )
 
+                    survey_data[
+                        "land_building_information"
+                    ]["floor_detail"] = (
+                        self._build_floor_detail_response(
+                            land_building_areas
+                        )
+                    )
+
+                # -----------------------------------------------------
+                # Documents
+                # -----------------------------------------------------
                 documents = (
                     self.db.query(DocumentsCollected)
                     .filter(
@@ -659,74 +871,170 @@ class SurveyService:
                 )
 
                 survey_data["documents_collected"] = (
-                    self._build_documents_collected_response(documents)
+                    self._build_documents_collected_response(
+                        documents
+                    )
                 )
 
+                # -----------------------------------------------------
+                # Store According To Status
+                # -----------------------------------------------------
                 if survey_status == "Pending":
-                    pending_surveys[survey_info.survey_id] = survey_data
-                elif survey_status == "Rejected":
-                    rejected_surveys[survey_info.survey_id] = survey_data
 
+                    pending_surveys[
+                        survey_info.survey_id
+                    ] = survey_data
+
+                elif survey_status == "Rejected":
+
+                    rejected_surveys[
+                        survey_info.survey_id
+                    ] = survey_data
+
+            # ---------------------------------------------------------
+            # Page Calculations
+            # ---------------------------------------------------------
+            pending_total_pages = (
+                (total_pending + limit - 1) // limit
+                if limit > 0 else 0
+            )
+
+            rejected_total_pages = (
+                (total_rejected + limit - 1) // limit
+                if limit > 0 else 0
+            )
+
+            if pending_total_pages > 0:
+                pending_page = min(pending_page, pending_total_pages)
+            else:
+                pending_page = 1
+
+            if rejected_total_pages > 0:
+                rejected_page = min(rejected_page, rejected_total_pages)
+            else:
+                rejected_page = 1
+
+            # ---------------------------------------------------------
+            # Final Response
+            # ---------------------------------------------------------
             return {
+
                 "success": True,
+
                 "surveyor_id": surveyor_id,
+
                 "pending": {
-                    "total_surveys": len(pending_surveys),
+
+                    "total_surveys": total_pending,
+
+                    "page": pending_page,
+
+                    "limit": limit,
+
+                    "total_pages": pending_total_pages,
+
+                    "has_next": pending_page < pending_total_pages,
+
+                    "has_previous": pending_page > 1,
+
                     "surveys": pending_surveys,
                 },
+
                 "rejected": {
-                    "total_surveys": len(rejected_surveys),
+
+                    "total_surveys": total_rejected,
+
+                    "page": rejected_page,
+
+                    "limit": limit,
+
+                    "total_pages": rejected_total_pages,
+
+                    "has_next": rejected_page < rejected_total_pages,
+
+                    "has_previous": rejected_page > 1,
+
                     "surveys": rejected_surveys,
                 },
             }
 
         except Exception as e:
+
             self.db.rollback()
             raise e
-   
-   # Get All Survey Data In summary 
-    def get_all_survey_data_summary(self, surveyor_id: str):
+    
+    # Get all survey data in summary
+    def get_all_survey_data_summary(
+    self,
+    surveyor_id: str,
+    page: int = 1,
+    limit: int = 10
+        ):
         try:
-   
+
             query = (
-                        self.db.query(
-                            SurveyInformation.parcel_no,
-                            SurveyInformation.property_uid,
-                            SurveyInformation.survey_id,
-                            SurveyInformation.surveyor_name,
-                            SurveyInformation.surveyor_id,
-                            SurveyInformation.zone,
-                            SurveyInformation.survey_date,
-                        )
-                        .join(
-                            SurveyTrackStatus,
-                            SurveyInformation.survey_id == SurveyTrackStatus.survey_id
-                        )
-                    )
-                 
+                self.db.query(
+                    SurveyInformation.parcel_no,
+                    SurveyInformation.property_uid,
+                    SurveyInformation.survey_id,
+                    SurveyInformation.surveyor_name,
+                    SurveyInformation.surveyor_id,
+                    SurveyInformation.zone,
+                    SurveyInformation.survey_date,
+                    SurveyTrackStatus.survey_status
+                )
+                .join(
+                    SurveyTrackStatus,
+                    SurveyInformation.survey_id == SurveyTrackStatus.survey_id
+                )
+            )
+
             if surveyor_id is not None:
                 query = query.filter(
                     SurveyInformation.surveyor_id == surveyor_id
                 )
 
-            survey_rows = query.all()
+            # Total records before pagination
+            total_surveys = query.count()
+
+            # Pagination
+            offset = (page - 1) * limit
+
+            survey_rows = (
+                query
+                .offset(offset)
+                .limit(limit)
+                .all()
+            )
 
             surveys = {
-                        row.survey_id: {
-                            "parcel_no": row.parcel_no,
-                            "property_uid": row.property_uid,
-                            "survey_id": row.survey_id,
-                            "surveyor_name": row.surveyor_name,
-                            "surveyor_id": row.surveyor_id,
-                            "zone": row.zone,
-                            "survey_date": row.survey_date,
-                        }
-                        for row in survey_rows
-                        }
+                row.survey_id: {
+                    "parcel_no": row.parcel_no,
+                    "property_uid": row.property_uid,
+                    "survey_id": row.survey_id,
+                    "surveyor_name": row.surveyor_name,
+                    "surveyor_id": row.surveyor_id,
+                    "zone": row.zone,
+                    "survey_date": row.survey_date,
+                    "status": row.survey_status
+                }
+                for row in survey_rows
+            }
+
+            total_pages = (
+                (total_surveys + limit - 1) // limit
+                if limit > 0 else 0
+            )
+
             return {
                 "success": True,
                 "surveyor_id": surveyor_id,
-                "total_surveys": len(surveys),
+                "total_surveys": total_surveys,
+                "page": page,
+                "limit": limit,
+                "total_pages": total_pages,
+                "has_next": page < total_pages,
+                "has_previous": page > 1,
                 "surveys": surveys,
             }
 
@@ -734,44 +1042,109 @@ class SurveyService:
             self.db.rollback()
             raise e
         
+        
     # Get Approved Survey Data In detailed By Surveyor ID
-    def get_approved_survey_data_by_surveyor_id(self, surveyor_id: str):
+    def get_approved_survey_data_by_surveyor_id(
+        self,
+        surveyor_id: str,
+        page: int = 1,
+        limit: int = 20
+        ):
         try:
             query = (
-                    self.db.query(SurveyInformation)
-                    .join(
-                        SurveyTrackStatus,
-                        SurveyInformation.survey_id == SurveyTrackStatus.survey_id
-                    )
-                    .filter(SurveyTrackStatus.survey_status == "Approved")
+                self.db.query(SurveyInformation)
+                .join(
+                    SurveyTrackStatus,
+                    SurveyInformation.survey_id == SurveyTrackStatus.survey_id
                 )
+                .filter(
+                    SurveyTrackStatus.survey_status == "Approved"
+                )
+            )
 
             if surveyor_id is not None:
-                query = query.filter(SurveyInformation.surveyor_id == surveyor_id)
+                query = query.filter(
+                    SurveyInformation.surveyor_id == surveyor_id
+                )
 
-            survey_rows = query.all()
+            # Total records before pagination
+            total_surveys = query.count()
+
+            # Total pages
+            total_pages = (
+                (total_surveys + limit - 1) // limit
+                if limit > 0 else 0
+            )
+                
+            # If requested page is greater than total pages
+            if page > total_pages:
+                return {
+                    "success": True,
+                    "surveyor_id": surveyor_id,
+                    "pagination": {
+                        "page": page,
+                        "limit": limit,
+                        "total_surveys": "",
+                        "total_pages": total_pages,
+                        "has_next": False,
+                        "has_previous": page > 1 and total_pages > 0,
+                    },
+                    "message": "Requested page exceeds total pages.",
+                    "surveys": {}
+                }
+            
+            # Prevent invalid page
+            if total_pages > 0:
+                page = min(page, total_pages)
+            else:
+                page = 1
+
+            # Pagination
+            offset = (page - 1) * limit
+
+            survey_rows = (
+                query
+                .offset(offset)
+                .limit(limit)
+                .all()
+            )
 
             surveys = {}
+
             for row in survey_rows:
+
                 property_uid = row.property_uid
 
                 survey_data = {}
 
+                # -----------------------------------
+                # Survey related models
+                # -----------------------------------
                 for section, model in MODEL_MAPPING.items():
+
                     if model is SurveyInformation:
                         data = row
+
                     elif hasattr(model, "property_uid"):
                         data = (
                             self.db.query(model)
-                            .filter(model.property_uid == property_uid)
+                            .filter(
+                                model.property_uid == property_uid
+                            )
                             .first()
                         )
+
                     else:
                         data = None
 
                     if data:
-                        survey_data[section] = self._model_to_response_dict(data)
+                        survey_data[section] = (
+                            self._model_to_response_dict(data)
+                        )
 
+                # -----------------------------------
+                # Land Building Areas
+                # -----------------------------------
                 land_building_areas = (
                     self.db.query(LandBuildingArea)
                     .filter(
@@ -779,25 +1152,41 @@ class SurveyService:
                         LandBuildingArea.area_type == "floor",
                     )
                     .order_by(
-                        LandBuildingArea.level_no,
+                        LandBuildingArea.level_no
                     )
                     .all()
                 )
 
                 if land_building_areas:
-                    survey_data.setdefault("land_building_information", {})
-                    survey_data["land_building_information"]["floor_detail"] = (
-                        self._build_floor_detail_response(land_building_areas)
+
+                    survey_data.setdefault(
+                        "land_building_information",
+                        {}
                     )
 
+                    survey_data[
+                        "land_building_information"
+                    ]["floor_detail"] = (
+                        self._build_floor_detail_response(
+                            land_building_areas
+                        )
+                    )
+
+                # -----------------------------------
+                # Documents
+                # -----------------------------------
                 documents = (
                     self.db.query(DocumentsCollected)
-                    .filter(DocumentsCollected.property_uid == property_uid)
+                    .filter(
+                        DocumentsCollected.property_uid == property_uid
+                    )
                     .all()
                 )
 
                 survey_data["documents_collected"] = (
-                    self._build_documents_collected_response(documents)
+                    self._build_documents_collected_response(
+                        documents
+                    )
                 )
 
                 surveys[row.survey_id] = survey_data
@@ -805,15 +1194,25 @@ class SurveyService:
             return {
                 "success": True,
                 "surveyor_id": surveyor_id,
-                "total_surveys": len(surveys),
+
+                "pagination": {
+                    "page": page,
+                    "limit": limit,
+                    "total_surveys": total_surveys,
+                    "total_pages": total_pages,
+                    "has_next": page < total_pages,
+                    "has_previous": page > 1,
+                },
+
                 "surveys": surveys,
             }
+
         except Exception as e:
             self.db.rollback()
             raise e
-
-
-    # Helper Functions To Build Response Dicts For Each Section
+        
+        
+    # Helper functions to build response dictionaries for each section
     def _model_to_response_dict(self, data):
         response = {
             column.name: getattr(data, column.name)
@@ -835,7 +1234,7 @@ class SurveyService:
 
         return response
 
-    # Helper Function To Prefix Document Path With Base URL
+    # Prefix document path with the base URL
     def _prefix_document_path(self, path: str | None):
         if not path:
             return path
@@ -846,7 +1245,7 @@ class SurveyService:
 
         return f"{document_prefix or ''}{path}"
 
-    # Helper Function To Build Floor Detail Response
+    # Build the floor detail response
     def _build_floor_detail_response(self, land_building_areas):
         return [
             {
@@ -864,7 +1263,7 @@ class SurveyService:
             for area in land_building_areas
         ]
 
-    # Helper Function To Build Documents Collected Response
+    # Build documents-collected response
     def _build_documents_collected_response(self, documents):
         documents_by_type = {field: [] for field in DOCUMENT_FIELDS}
         for document in documents:
@@ -880,7 +1279,7 @@ class SurveyService:
             ]
         return response
 
-    # Get All Survey Documents (including GIS and other documents) for all surveys in the database
+    # Get all survey documents across all surveys in the database
     def get_all_survey_documents(self):
         try:
             documents = self.db.query(DocumentsCollected).all()
@@ -889,7 +1288,7 @@ class SurveyService:
             self.db.rollback()
             raise e
 
-    # Get List Of Existing Property IDs
+    # Get the list of existing property IDs
     def get_existing_property_ids(self):
         try:
             results = (
@@ -926,7 +1325,7 @@ class SurveyService:
             self.db.rollback()
             raise
         
-    # Get All Table Data  Exist Corresponding to existing Property IDs
+    # Get all table data corresponding to the existing property IDs
     def get_survey_data_by_existing_property_id(self, property_ids):
         try:
             if not property_ids:
@@ -968,7 +1367,7 @@ class SurveyService:
             raise e
     
 
-    #  Check Existing Property ID is Already Exist or Not or One parcel has Not more than one property ID
+    # Check whether an existing property ID already exists
     def check_existing_property_id(self, existing_property_id: str):
         try:
             existing_property = (
@@ -990,7 +1389,7 @@ class SurveyService:
             self.db.rollback()
             raise e
         
-    # Check parcel cann't contain duplicate property IDs
+    # Check whether a parcel contains a duplicate property ID
     def check_duplicate_property_id(self, parcel_no: str, property_id: str):
         try:
             existing_property = (
@@ -1028,7 +1427,7 @@ class SurveyService:
             raise e
     
     
-    # Return a list of existing property IDs, parcel numbers, and property IDs for a given list of property IDs
+    # Return a list of existing property IDs, parcel numbers, and property IDs
     def get_existing_property_id_parcel_no_property_id(self):
         try:
             results = (
@@ -1116,7 +1515,7 @@ class SurveyService:
             self.db.rollback()
             raise
         
-    # Get Count of Approved, Pending and Rejected Surveys 
+    # Get the count of approved, pending, and rejected surveys
     def get_survey_status_count(self):
         try:
             query = (

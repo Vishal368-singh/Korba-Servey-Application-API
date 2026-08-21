@@ -11,8 +11,9 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from time import perf_counter
 import uvicorn
 
-from routes.survey_service import router as survey_router
+from routes.apk_survey_routes import router as survey_router
 from routes.auth_routes import router as auth_router
+from routes.web_survey_routes import router as web_portal_router
 from utils.logger import logger, log_api_response
 
 app = FastAPI(
@@ -130,16 +131,25 @@ def home():
     }
 
 
+# Router For Authentication
 app.include_router(
     auth_router,
     prefix="/auth",
     tags=["Authentication"]
 )
 
+# Router For Handling Survey Data for Mobile App
 app.include_router(
     survey_router,
     prefix="/survey",
-    tags=["Survey"]
+    tags=["Survey APK Routes"]
+)
+
+# Router For Handling Survey Data for Web Portala
+app.include_router(
+    web_portal_router,
+    prefix="/web",
+    tags=["Survey Web Routes"]
 )
 
 

@@ -149,11 +149,17 @@ COLUMN_DISPLAY_NAMES.update({
 })
 
 # Computed columns
-COMPUTED_COLUMNS = ["open_area", "floor_details", "verification_summary"]
+COMPUTED_COLUMNS = [
+    "open_area",
+    "floor_details",
+    "verification_summary",
+    "total_document_size_mb",
+]
 COMPUTED_COLUMN_NAMES = {
     "open_area": "Open Area",
     "floor_details": "Floor Details",
     "verification_summary": "Verification",
+    "total_document_size_mb": "Total Document Size (MB)",
 }
 COLUMN_DISPLAY_NAMES.update(COMPUTED_COLUMN_NAMES)
 
@@ -365,6 +371,7 @@ def _survey_headers() -> list[str]:
         "survey_information.gps_longitude",
         "survey_information.current_latitude",
         "survey_information.current_longitude",
+        "total_document_size_mb",
     ]
 
     # Filter out any of those we couldn't find in models (keep only unique)
@@ -609,7 +616,7 @@ def _complete_survey_row(
             headers=headers,
         )
     )
-    
+
     # Add computed columns
     land_building_info = section_objects.get("land_building_information")
     row["open_area"] = _calculate_open_area(
@@ -620,7 +627,14 @@ def _complete_survey_row(
     row["verification_summary"] = _verification_summary_for_property(
         section_objects.get("verification")
     )
-    
+
+    document_rows = section_data.get("documents_collected", {}).get(parcel.property_uid, [])
+    gis_rows = section_data.get("gis_information", {}).get(parcel.property_uid, [])
+    row["total_document_size_mb"] = _calculate_total_document_size_mb(
+        document_rows=document_rows,
+        gis_rows=gis_rows,
+    )
+
     return row
 
 
@@ -805,6 +819,73 @@ def _verification_summary_for_property(verification: Any) -> str | None:
         if any(getattr(row, column_name, None) for row in verification_rows)
     ]
     return " | ".join(selected_flags) if selected_flags else None
+
+
+def _calculate_total_document_size_mb(
+    document_rows: list[Any] | None = None,
+    gis_rows: list[Any] | None = None,
+    property_uid: str | None = None,
+    section_data: dict[str, dict[str, list[Any]]] | None = None,
+) -> float:
+    total_bytes = 0
+
+    if section_data is not None and property_uid is not None:
+        document_rows = section_data.get("documents_collected", {}).get(property_uid, document_rows or [])
+        gis_rows = section_data.get("gis_information", {}).get(property_uid, gis_rows or [])
+
+    for document_row in document_rows or []:
+        file_path = getattr(document_row, "file_path", None)
+        if not file_path:
+            continue
+        size = _get_file_size_bytes(file_path)
+        if size is not None:
+            total_bytes += size
+
+    for gis_row in gis_rows or []:
+        for field in (
+            "property_photo_path",
+            "front_elevation_photo_path",
+            "name_plate_photo_path",
+        ):
+            file_path = getattr(gis_row, field, None)
+            if not file_path:
+                continue
+            size = _get_file_size_bytes(file_path)
+            if size is not None:
+                total_bytes += size
+
+    return round(total_bytes / (1024 * 1024), 2)
+
+
+def _get_file_size_bytes(file_path: Any) -> int | None:
+    if file_path is None:
+        return None
+
+    path_value = str(file_path).strip()
+    if not path_value:
+        return None
+
+    if path_value.startswith(("http://", "https://")):
+        return None
+
+    candidates = []
+    normalized_path = path_value.replace("\\", "/")
+
+    if Path(normalized_path).is_absolute():
+        candidates.append(Path(normalized_path))
+    else:
+        project_root = Path(__file__).resolve().parent.parent
+        candidates.extend([
+            project_root / normalized_path,
+            project_root / normalized_path.lstrip("./"),
+            Path.cwd() / normalized_path,
+        ])
+
+    for candidate in candidates:
+        if candidate.exists() and candidate.is_file():
+            return candidate.stat().st_size
+
+    return None
 
 
 def _ground_floor_area(land_building_areas: list[LandBuildingArea]) -> float | None:

@@ -17,6 +17,9 @@ class OwnerDetailsBase(BaseModel):
     pincode: str | None = None
 
     alternate_mobile: str | None = None
+    
+    respondent_name:str | None = None
+    releationship_with_respondent:str | None = None
 
     aadhaar_no: str | None = None
 
@@ -39,6 +42,8 @@ class OwnerDetailsUpdate(BaseModel):
     aadhaar_no: str | None = None
     email: str | None = None
     correspondence_address: str | None = None
+    respondent_name: str | None = None
+    relationship_with_respondent: str | None = None
 
 
 class OwnerDetailsResponse(OwnerDetailsBase):
